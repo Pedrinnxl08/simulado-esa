@@ -1,0 +1,20 @@
+{
+    "295c935746eb": {
+        "id": "295c935746eb",
+        "materia": "História do Brasil",
+        "nivel": "Básico",
+        "pergunta": "Como ficou conhecido o período inicial da República no Brasil (1889-1894), governado pelos marechais Deodoro e Floriano?",
+        "alternativas": [
+            "A) República da Espada",
+            "B) Estado Novo",
+            "C) República Nova",
+            "D) Segundo Reinado",
+            "E) Período Regencial"
+        ],
+        "correta": "A",
+        "explicacao": "Recebeu o nome de República da Espada por ter sido presidida por dois militares do Exército.",
+        "vezes_errada": 1,
+        "acertos_seguidos": 0,
+        "ultimo_erro": "16/12/2026 17:39"
+    }
+}

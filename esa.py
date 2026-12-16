@@ -1,29 +1,154 @@
 # ==============================================================================
 # 1. IMPORTAÇÃO DAS BIBLIOTECAS
 # ==============================================================================
-import streamlit as st                  # Biblioteca principal para criar a interface web
-import random                           # Biblioteca nativa para embaralhar a ordem das questões
-import json                             # Biblioteca nativa para ler/gravar arquivos JSON
-import os                               # Biblioteca nativa para localizar arquivos e verificar modificações
-import time                             # Biblioteca nativa para medir o tempo e controlar o cronômetro
-import hashlib                          # Biblioteca nativa para gerar ID único para cada questão
-import math                             # Biblioteca nativa para funções matemáticas da calculadora
-import ast                              # Biblioteca nativa para avaliar expressões matemáticas com segurança
-import operator                         # Biblioteca nativa para operadores matemáticos da calculadora
-import textwrap                         # Biblioteca nativa para quebrar linhas longas na geração de PDF
-from datetime import datetime, timedelta # Bibliotecas nativas para datas e cálculo de ofensiva (streak)
+import streamlit as st
+import random
+import json
+import os
+import time
+import hashlib
+import math
+import ast
+import operator
+import textwrap
+from datetime import datetime, timedelta
 
 # ==============================================================================
-# 2. CONFIGURAÇÃO INICIAL DA PÁGINA
+# 2. CONFIGURAÇÃO INICIAL E TEMA TÁTICO MILITAR (EXÉRCITO BRASILEIRO / ESA)
 # ==============================================================================
-st.set_page_config(page_title="Simulado ESA", page_icon="🪖", layout="centered")
+st.set_page_config(page_title="Simulado Tático ESA", page_icon="⚔️", layout="centered")
 
-NIVEIS_ORDEM = ["Iniciante", "Intermediário", "Avançado"]
+st.markdown("""
+<style>
+    /* Fundo principal Verde Selva Profundo */
+    .stApp {
+        background-color: #111713;
+        color: #EAECE8;
+    }
+
+    /* Barra lateral Verde Tático Escuro com borda Dourado Insígnia */
+    section[data-testid="stSidebar"] {
+        background-color: #17201A;
+        border-right: 1px solid #C5A059;
+    }
+
+    /* Títulos e Cabeçalhos */
+    h1, h2, h3 {
+        color: #EAECE8 !important;
+        letter-spacing: 0.4px;
+    }
+
+    /* Métricas e Cronômetro estilo Display Digital Militar */
+    div[data-testid="stMetric"] {
+        background-color: #1B251F;
+        border: 1px solid #35473B;
+        border-left: 4px solid #C5A059;
+        padding: 10px 14px;
+        border-radius: 8px;
+    }
+    div[data-testid="stMetricValue"] {
+        font-family: 'Courier New', Courier, monospace !important;
+        color: #E5C17B !important;
+        font-weight: 700 !important;
+    }
+
+    /* Alternativas estilo Placa de Identificação (Dog Tag) */
+    div[role="radiogroup"] label {
+        background-color: #1A241E;
+        border: 1px solid #334439;
+        border-left: 4px solid #C5A059;
+        border-radius: 8px;
+        padding: 10px 14px;
+        margin-bottom: 6px;
+        transition: all 0.15s ease-in-out;
+        width: 100%;
+    }
+    div[role="radiogroup"] label:hover {
+        background-color: #24332A;
+        border-color: #C5A059;
+    }
+
+    /* Botões Principais (Verde-Oliva EB) e Secundários */
+    .stButton > button[kind="primary"] {
+        background-color: #4B633B !important;
+        color: #FFFFFF !important;
+        border: 1px solid #C5A059 !important;
+        border-radius: 8px;
+        font-weight: 600;
+    }
+    .stButton > button[kind="primary"]:hover {
+        background-color: #5D7A4A !important;
+        border-color: #E8C77B !important;
+    }
+    .stButton > button[kind="secondary"] {
+        background-color: #1D2821 !important;
+        color: #EAECE8 !important;
+        border: 1px solid #3D5244 !important;
+        border-radius: 8px;
+    }
+    .stButton > button[kind="secondary"]:hover {
+        border-color: #C5A059 !important;
+    }
+
+    /* Cartão de Patente e Ordem de Missão */
+    .badge-patente {
+        background: linear-gradient(90deg, #1E2B22 0%, #2B3B2E 100%);
+        border: 1px solid #C5A059;
+        border-left: 6px solid #C5A059;
+        padding: 10px 14px;
+        border-radius: 8px;
+        margin-bottom: 10px;
+    }
+    .badge-patente-titulo {
+        color: #E5C17B;
+        font-weight: 700;
+        font-size: 1.05rem;
+        text-transform: uppercase;
+        letter-spacing: 0.8px;
+    }
+    .badge-patente-sub {
+        color: #C8D1C9;
+        font-size: 0.85rem;
+    }
+
+    /* Assinatura do Criador na Barra Lateral */
+    .rodape-criador {
+        margin-top: 18px;
+        padding: 10px 12px;
+        background-color: #121914;
+        border: 1px solid #35473B;
+        border-left: 3px solid #C5A059;
+        border-radius: 6px;
+        text-align: center;
+        color: #C5A059;
+        font-size: 0.82rem;
+        font-weight: 600;
+        letter-spacing: 0.4px;
+    }
+
+    /* Barras de Progresso Verde-Oliva / Dourado */
+    div[data-testid="stProgress"] > div > div > div > div {
+        background-color: #C5A059 !important;
+    }
+</style>
+""", unsafe_allow_html=True)
+
+NIVEIS_ORDEM = ["Básico", "Intermediário", "Avançado"]
 ICONES_NIVEL = {
-    "Iniciante": "🟢 Iniciante",
+    "Básico": "🟢 Básico",
     "Intermediário": "🟡 Intermediário",
     "Avançado": "🔴 Avançado"
 }
+
+def normalizar_nivel(nivel_raw):
+    val = str(nivel_raw or "").strip()
+    if val in ["Iniciante", "Basico", "Básico"]:
+        return "Básico"
+    if val in ["Intermediario", "Intermediário"]:
+        return "Intermediário"
+    if val in ["Avancado", "Avançado"]:
+        return "Avançado"
+    return "Intermediário"
 
 DISTRIBUICAO_PROVA_REAL = {
     "Matemática": 14,
@@ -41,7 +166,7 @@ CAMINHO_CONFIG = os.path.join(PASTA_BASE, "config.json")
 CAMINHO_EDITAL = os.path.join(PASTA_BASE, "edital_esa.pdf")
 
 # ==============================================================================
-# 3. CALCULADORA SEGURA, EXPORTADOR (TXT/PDF) E FUNÇÕES DE DADOS
+# 3. CALCULADORA SEGURA, PATENTES, EXPORTADOR E FUNÇÕES DE DADOS
 # ==============================================================================
 OPERADORES_SEGUROS = {
     ast.Add: operator.add,
@@ -69,8 +194,23 @@ FUNCOES_MATEMATICAS = {
     "e": math.e,
 }
 
+def calcular_patente_militar(historico):
+    total_q = sum(item.get("total_questoes", 0) for item in historico)
+    media = (sum(item.get("nota_percentual", 0) for item in historico) / len(historico)) if historico else 0.0
+
+    if total_q >= 600 and media >= 75.0:
+        return "⚔️ 3º Sargento (Formado ESA)", f"{total_q} questões • Média {media:.1f}% • Prontidão Máxima", 1.0
+    elif total_q >= 300 and media >= 60.0:
+        faltam = max(0, 600 - total_q)
+        return "🎖️ Cabo", f"{total_q} questões • Média {media:.1f}% • Próx. patente: 3º Sgt ({faltam} q / média 75%)", min(1.0, total_q / 600)
+    elif total_q >= 100:
+        faltam = max(0, 300 - total_q)
+        return "🪖 Soldado", f"{total_q} questões • Média {media:.1f}% • Próx. patente: Cabo ({faltam} q / média 60%)", min(1.0, total_q / 300)
+    else:
+        faltam = max(0, 100 - total_q)
+        return "🔰 Recruta", f"{total_q} questões • Média {media:.1f}% • Próx. patente: Soldado (faltam {faltam} q)", min(1.0, total_q / 100)
+
 def calcular_expressao_segura(expressao):
-    """Avalia expressões matemáticas sem usar eval() inseguro."""
     expr = expressao.strip().replace("^", "**").replace(",", ".")
     if not expr:
         return None
@@ -99,7 +239,6 @@ def calcular_expressao_segura(expressao):
     arvore = ast.parse(expr, mode="eval")
     return _avaliar_no(arvore)
 
-# --- GERADOR NATIVO DE TXT E PDF (SEM BIBLIOTECAS EXTERNAS) ---
 def gerar_pdf_nativo(texto_completo):
     linhas_quebradas = []
     for paragrafo in texto_completo.splitlines():
@@ -114,10 +253,11 @@ def gerar_pdf_nativo(texto_completo):
         for i in range(0, max(1, len(linhas_quebradas)), linhas_por_pagina)
     ]
 
-    objetos = []
-    objetos.append(b"1 0 obj\n<< /Type /Catalog /Pages 2 0 R >>\nendobj\n")
-    objetos.append(b"")
-    objetos.append(b"3 0 obj\n<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica /Encoding /WinAnsiEncoding >>\nendobj\n")
+    objetos = [
+        b"1 0 obj\n<< /Type /Catalog /Pages 2 0 R >>\nendobj\n",
+        b"",
+        b"3 0 obj\n<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica /Encoding /WinAnsiEncoding >>\nendobj\n"
+    ]
 
     ids_paginas = []
     id_atual = 4
@@ -135,7 +275,7 @@ def gerar_pdf_nativo(texto_completo):
             comandos.append(b"(" + segura_bytes + b") Tj")
             comandos.append(b"T*")
 
-        rodape = f"--- Pagina {idx_pag} de {len(paginas)} | Simulado Preparatorio ESA ---".encode("cp1252", errors="replace")
+        rodape = f"--- Pagina {idx_pag} de {len(paginas)} | Simulado Tatico ESA ---".encode("cp1252", errors="replace")
         comandos.append(b"0 -10 Td")
         comandos.append(b"(" + rodape + b") Tj")
         comandos.append(b"ET")
@@ -179,7 +319,7 @@ def gerar_pdf_nativo(texto_completo):
 def montar_texto_erros_sessao(erros, titulo_sessao, nota_pct, acertos, total_q, tempo_fmt):
     linhas = [
         "======================================================================",
-        f"RELATORIO DE REVISAO DE ERROS - {titulo_sessao.upper()}",
+        f"RELATORIO DE COMBATE - REVISAO DE BAIXAS ({titulo_sessao.upper()})",
         f"Data: {datetime.now().strftime('%d/%m/%Y %H:%M')}",
         f"Desempenho: {acertos}/{total_q} acertos ({nota_pct:.1f}%) | Tempo: {tempo_fmt}",
         "======================================================================",
@@ -187,7 +327,7 @@ def montar_texto_erros_sessao(erros, titulo_sessao, nota_pct, acertos, total_q, 
     ]
     for idx, erro in enumerate(erros, start=1):
         linhas.extend([
-            f"[{idx}] QUESTAO {erro['numero']} | {erro['materia']} ({erro['nivel']})",
+            f"[{idx}] QUESTAO {erro['numero']} | {erro['materia']} ({normalizar_nivel(erro['nivel'])})",
             f"Enunciado: {erro['pergunta']}",
             f"Sua resposta: {erro['sua_resposta']}",
             f"Gabarito correto: {erro['correta']}",
@@ -200,15 +340,15 @@ def montar_texto_erros_sessao(erros, titulo_sessao, nota_pct, acertos, total_q, 
 def montar_texto_caderno_completo(lista_caderno):
     linhas = [
         "======================================================================",
-        "CADERNO DE ERROS INTELIGENTE - CONCURSO ESA",
-        f"Gerado em: {datetime.now().strftime('%d/%m/%Y %H:%M')} | Total pendente: {len(lista_caderno)} questoes",
-        "Regra de dominio: acertar 2 vezes seguidas para remover do caderno.",
+        "CADERNO DE BAIXAS E REVISAO TATICA - CONCURSO ESA",
+        f"Gerado em: {datetime.now().strftime('%d/%m/%Y %H:%M')} | Pendentes: {len(lista_caderno)} questoes",
+        "Regra de dominio: acertar 2 vezes seguidas para eliminar do caderno.",
         "======================================================================",
         ""
     ]
     for idx, item in enumerate(lista_caderno, start=1):
         linhas.append(
-            f"[{idx}] {item['materia']} ({item['nivel']}) | Progresso: {item['acertos_seguidos']}/2 | Errada {item['vezes_errada']}x"
+            f"[{idx}] {item['materia']} ({normalizar_nivel(item['nivel'])}) | Progresso: {item['acertos_seguidos']}/2 | Errada {item['vezes_errada']}x"
         )
         linhas.append(f"Enunciado: {item['pergunta']}")
         for alt in item["alternativas"]:
@@ -228,8 +368,7 @@ def carregar_questoes_cache(caminho_arquivo, ultima_modificacao):
     with open(caminho_arquivo, "r", encoding="utf-8") as arquivo:
         dados = json.load(arquivo)
         for q in dados:
-            if "nivel" not in q or q["nivel"] not in NIVEIS_ORDEM:
-                q["nivel"] = "Intermediário"
+            q["nivel"] = normalizar_nivel(q.get("nivel", "Intermediário"))
             q["id"] = gerar_id_questao(q)
         return dados
 
@@ -249,7 +388,7 @@ def salvar_banco_questoes(lista_questoes):
     for q in lista_questoes:
         dados_limpos.append({
             "materia": q["materia"],
-            "nivel": q["nivel"],
+            "nivel": normalizar_nivel(q["nivel"]),
             "pergunta": q["pergunta"],
             "alternativas": q["alternativas"],
             "correta": q["correta"],
@@ -300,9 +439,7 @@ def processar_e_importar_lote(texto_json, banco_existente):
         if correta_norm not in ["A", "B", "C", "D", "E"]:
             return False, f"Questão #{idx} possui alternativa correta inválida ('{item['correta']}').", 0, 0
 
-        nivel_norm = str(item.get("nivel", "Intermediário")).strip()
-        if nivel_norm not in NIVEIS_ORDEM:
-            nivel_norm = "Intermediário"
+        nivel_norm = normalizar_nivel(item.get("nivel", "Intermediário"))
 
         questao_validada = {
             "materia": str(item["materia"]).strip(),
@@ -405,12 +542,7 @@ def calcular_metas_e_ofensiva(historico, meta_diaria):
 
     return feitas_hoje, ofensiva_atual, recorde_ofensiva
 
-# --- MOTOR DO CRONOGRAMA INTELIGENTE (DIAGNÓSTICO DE FRAQUEZAS) ---
 def gerar_plano_estudos_inteligente(historico, caderno, materias_banco, meta_diaria):
-    """
-    Analisa o aproveitamento acumulado por matéria + pendências no caderno de erros
-    e monta um plano diário focado nas matérias mais fracas ou ainda não praticadas.
-    """
     stats = {
         mat: {"acertos": 0, "total": 0, "pendentes_caderno": 0}
         for mat in materias_banco
@@ -430,10 +562,7 @@ def gerar_plano_estudos_inteligente(historico, caderno, materias_banco, meta_dia
 
     ranking = []
     for mat, s in stats.items():
-        if s["total"] > 0:
-            taxa = (s["acertos"] / s["total"]) * 100
-        else:
-            taxa = -1.0  # Indica matéria ainda nunca praticada
+        taxa = (s["acertos"] / s["total"]) * 100 if s["total"] > 0 else -1.0
         ranking.append({
             "materia": mat,
             "taxa": taxa,
@@ -442,7 +571,6 @@ def gerar_plano_estudos_inteligente(historico, caderno, materias_banco, meta_dia
             "pendentes": s["pendentes_caderno"]
         })
 
-    # Ordena: matérias nunca praticadas (-1) e menores taxas primeiro; desempate por maior nº de erros no caderno
     ranking.sort(key=lambda x: (x["taxa"], -x["pendentes"]))
 
     alvo_total = max(5, min(50, int(meta_diaria)))
@@ -450,7 +578,7 @@ def gerar_plano_estudos_inteligente(historico, caderno, materias_banco, meta_dia
 
     if len(ranking) == 1:
         r0 = ranking[0]
-        niveis = ["Iniciante", "Intermediário"] if r0["taxa"] < 65 else ["Intermediário", "Avançado"]
+        niveis = ["Básico", "Intermediário"] if r0["taxa"] < 65 else ["Intermediário", "Avançado"]
         plano_distribuicao.append({
             "materia": r0["materia"],
             "qtd": alvo_total,
@@ -462,7 +590,7 @@ def gerar_plano_estudos_inteligente(historico, caderno, materias_banco, meta_dia
         pesos = [0.65, 0.35]
         qtds = [max(1, round(alvo_total * pesos[0])), max(1, alvo_total - round(alvo_total * pesos[0]))]
         for r, q_qtd in zip(ranking[:2], qtds):
-            niveis = ["Iniciante", "Intermediário"] if r["taxa"] < 65 else ["Intermediário", "Avançado"]
+            niveis = ["Básico", "Intermediário"] if r["taxa"] < 65 else ["Intermediário", "Avançado"]
             plano_distribuicao.append({
                 "materia": r["materia"],
                 "qtd": q_qtd,
@@ -475,7 +603,7 @@ def gerar_plano_estudos_inteligente(historico, caderno, materias_banco, meta_dia
         q2 = max(1, round(alvo_total * 0.30))
         q3 = max(1, alvo_total - q1 - q2)
         for r, q_qtd in zip(ranking[:3], [q1, q2, q3]):
-            niveis = ["Iniciante", "Intermediário"] if r["taxa"] < 65 else ["Intermediário", "Avançado"]
+            niveis = ["Básico", "Intermediário"] if r["taxa"] < 65 else ["Intermediário", "Avançado"]
             plano_distribuicao.append({
                 "materia": r["materia"],
                 "qtd": q_qtd,
@@ -491,7 +619,10 @@ def carregar_caderno_erros():
         return {}
     try:
         with open(CAMINHO_CADERNO_ERROS, "r", encoding="utf-8") as arquivo:
-            return json.load(arquivo)
+            dados = json.load(arquivo)
+            for v in dados.values():
+                v["nivel"] = normalizar_nivel(v.get("nivel", "Intermediário"))
+            return dados
     except (json.JSONDecodeError, IOError):
         return {}
 
@@ -512,7 +643,7 @@ def registrar_resposta_no_caderno(questao, acertou):
             caderno[q_id] = {
                 "id": q_id,
                 "materia": questao["materia"],
-                "nivel": questao["nivel"],
+                "nivel": normalizar_nivel(questao["nivel"]),
                 "pergunta": questao["pergunta"],
                 "alternativas": questao["alternativas"],
                 "correta": questao["correta"],
@@ -544,9 +675,22 @@ materias_disponiveis = sorted(list(set(q["materia"] for q in banco_completo)))
 config_atual = carregar_configuracoes()
 
 # ==============================================================================
-# 4. FUNÇÕES PARA INICIAR E APURAR O SIMULADO
+# 4. FUNÇÕES PARA INICIAR E APURAR O SIMULADO (TRAVADO APÓS INICIAR)
 # ==============================================================================
-def resetar_estado_prova(selecionadas, tempo_minutos, modo_prova_real=False, modo_caderno_erros=False, modo_recomendado=False):
+def obter_tempo_decorrido_atual():
+    """Retorna exatamente quantos segundos se passaram desde o início da operação."""
+    if st.session_state.get("cronometro_rodando", False) and st.session_state.get("inicio_trecho_atual") is not None:
+        return int(time.time() - st.session_state.inicio_trecho_atual)
+    return 0
+
+def resetar_estado_prova(
+    selecionadas,
+    tempo_minutos,
+    modo_prova_real=False,
+    modo_caderno_erros=False,
+    modo_recomendado=False,
+    iniciar_cronometro_agora=True
+):
     st.session_state.questoes = selecionadas
     st.session_state.indice = 0
     st.session_state.respostas_usuario = {}
@@ -559,7 +703,6 @@ def resetar_estado_prova(selecionadas, tempo_minutos, modo_prova_real=False, mod
     st.session_state.desempenho_nivel = {}
     st.session_state.erros = []
     st.session_state.tempo_limite_seg = tempo_minutos * 60
-    st.session_state.inicio_prova = time.time()
     st.session_state.tempo_esgotado = False
     st.session_state.tempo_final = None
     st.session_state.modo_prova_real = modo_prova_real
@@ -567,9 +710,21 @@ def resetar_estado_prova(selecionadas, tempo_minutos, modo_prova_real=False, mod
     st.session_state.modo_recomendado = modo_recomendado
     st.session_state.resultado_salvo = False
 
+    if iniciar_cronometro_agora:
+        st.session_state.cronometro_rodando = True
+        st.session_state.inicio_trecho_atual = time.time()
+    else:
+        st.session_state.cronometro_rodando = False
+        st.session_state.inicio_trecho_atual = None
+
 def finalizar_e_apurar_prova():
     if st.session_state.get("prova_finalizada", False):
         return
+
+    if st.session_state.tempo_final is None:
+        st.session_state.tempo_final = obter_tempo_decorrido_atual()
+    st.session_state.cronometro_rodando = False
+    st.session_state.inicio_trecho_atual = None
 
     questoes = st.session_state.questoes
     respostas = st.session_state.get("respostas_usuario", {})
@@ -583,7 +738,7 @@ def finalizar_e_apurar_prova():
 
     for idx, q in enumerate(questoes):
         materia = q["materia"]
-        nivel = q["nivel"]
+        nivel = normalizar_nivel(q["nivel"])
 
         if materia not in desempenho:
             desempenho[materia] = {"acertos": 0, "total": 0}
@@ -625,21 +780,25 @@ def finalizar_e_apurar_prova():
     st.session_state.desempenho_nivel = desempenho_nivel
     st.session_state.erros = erros
     st.session_state.prova_finalizada = True
-    if st.session_state.tempo_final is None:
-        st.session_state.tempo_final = int(time.time() - st.session_state.inicio_prova)
 
-def iniciar_novo_simulado(materias_selecionadas, niveis_selecionados, qtd_questoes, tempo_minutos, modo_progressivo):
+def iniciar_novo_simulado(materias_selecionadas, niveis_selecionados, qtd_questoes, tempo_minutos, modo_progressivo, iniciar_cronometro_agora=True):
     filtradas = [
         q for q in banco_completo
-        if q["materia"] in materias_selecionadas and q["nivel"] in niveis_selecionados
+        if q["materia"] in materias_selecionadas and normalizar_nivel(q["nivel"]) in niveis_selecionados
     ]
     random.shuffle(filtradas)
     selecionadas = filtradas[:qtd_questoes]
 
     if modo_progressivo:
-        selecionadas.sort(key=lambda q: NIVEIS_ORDEM.index(q["nivel"]))
+        selecionadas.sort(key=lambda q: NIVEIS_ORDEM.index(normalizar_nivel(q["nivel"])))
 
-    resetar_estado_prova(selecionadas, tempo_minutos, modo_prova_real=False, modo_caderno_erros=False)
+    resetar_estado_prova(
+        selecionadas,
+        tempo_minutos,
+        modo_prova_real=False,
+        modo_caderno_erros=False,
+        iniciar_cronometro_agora=iniciar_cronometro_agora
+    )
 
 def iniciar_prova_real():
     selecionadas = []
@@ -659,7 +818,13 @@ def iniciar_prova_real():
         faltam = 50 - len(selecionadas)
         selecionadas.extend(restantes[:faltam])
 
-    resetar_estado_prova(selecionadas, tempo_minutos=240, modo_prova_real=True, modo_caderno_erros=False)
+    resetar_estado_prova(
+        selecionadas,
+        tempo_minutos=240,
+        modo_prova_real=True,
+        modo_caderno_erros=False,
+        iniciar_cronometro_agora=True
+    )
 
 def iniciar_treino_caderno_erros():
     caderno = carregar_caderno_erros()
@@ -667,10 +832,15 @@ def iniciar_treino_caderno_erros():
     random.shuffle(lista_erros)
     lista_erros.sort(key=lambda item: (item["acertos_seguidos"], -item["vezes_errada"]))
     tempo_min = max(3, len(lista_erros) * 3)
-    resetar_estado_prova(lista_erros, tempo_minutos=tempo_min, modo_prova_real=False, modo_caderno_erros=True)
+    resetar_estado_prova(
+        lista_erros,
+        tempo_minutos=tempo_min,
+        modo_prova_real=False,
+        modo_caderno_erros=True,
+        iniciar_cronometro_agora=True
+    )
 
 def iniciar_treino_recomendado(plano_distribuicao):
-    """Monta automaticamente um simulado com base na recomendação inteligente do dia."""
     selecionadas = []
     usadas_ids = set()
 
@@ -679,12 +849,10 @@ def iniciar_treino_recomendado(plano_distribuicao):
         qtd_alvo = item_plano["qtd"]
         niveis_alvo = item_plano["niveis"]
 
-        # Prioriza os níveis recomendados para a matéria
-        pool_ideal = [q for q in banco_completo if q["materia"] == mat and q["nivel"] in niveis_alvo]
+        pool_ideal = [q for q in banco_completo if q["materia"] == mat and normalizar_nivel(q["nivel"]) in niveis_alvo]
         random.shuffle(pool_ideal)
         escolhidas = pool_ideal[:qtd_alvo]
 
-        # Se faltar questão nesse nível, completa com qualquer nível da mesma matéria
         if len(escolhidas) < qtd_alvo:
             ids_temp = {q["id"] for q in escolhidas}
             pool_extra = [q for q in banco_completo if q["materia"] == mat and q["id"] not in ids_temp]
@@ -696,14 +864,15 @@ def iniciar_treino_recomendado(plano_distribuicao):
                 selecionadas.append(q)
                 usadas_ids.add(q["id"])
 
-    selecionadas.sort(key=lambda q: NIVEIS_ORDEM.index(q["nivel"]))
+    selecionadas.sort(key=lambda q: NIVEIS_ORDEM.index(normalizar_nivel(q["nivel"])))
     tempo_min = max(5, len(selecionadas) * 3)
     resetar_estado_prova(
         selecionadas,
         tempo_minutos=tempo_min,
         modo_prova_real=False,
         modo_caderno_erros=False,
-        modo_recomendado=True
+        modo_recomendado=True,
+        iniciar_cronometro_agora=True
     )
 
 if "questoes" not in st.session_state:
@@ -712,11 +881,17 @@ if "questoes" not in st.session_state:
         NIVEIS_ORDEM,
         min(10, len(banco_completo)),
         min(10, len(banco_completo)) * 3,
-        modo_progressivo=True
+        modo_progressivo=True,
+        iniciar_cronometro_agora=False
     )
 
+if "cronometro_rodando" not in st.session_state:
+    st.session_state.cronometro_rodando = False
+if "inicio_trecho_atual" not in st.session_state:
+    st.session_state.inicio_trecho_atual = None
+
 # ==============================================================================
-# 5. FRAGMENTO DO CRONÔMETRO EM TEMPO REAL
+# 5. FRAGMENTO DO CRONÔMETRO DIGITAL IRREVERSÍVEL APÓS INICIADO
 # ==============================================================================
 @st.fragment(run_every=1)
 def exibir_cronometro():
@@ -725,30 +900,53 @@ def exibir_cronometro():
         return
 
     if st.session_state.get("prova_finalizada", False) or st.session_state.tempo_esgotado:
-        if st.session_state.tempo_final is None:
-            st.session_state.tempo_final = int(time.time() - st.session_state.inicio_prova)
-        mins, segs = divmod(st.session_state.tempo_final, 60)
+        tempo_gasto = st.session_state.tempo_final if st.session_state.tempo_final is not None else obter_tempo_decorrido_atual()
+        mins, segs = divmod(tempo_gasto, 60)
         horas, mins = divmod(mins, 60)
-        st.metric("⏱️ Tempo Gasto", f"{horas:02d}:{mins:02d}:{segs:02d}")
+        st.metric("⏱️ Tempo de Missão", f"{horas:02d}:{mins:02d}:{segs:02d}")
         return
 
-    decorrido = int(time.time() - st.session_state.inicio_prova)
-    restante = st.session_state.tempo_limite_seg - decorrido
+    decorrido = obter_tempo_decorrido_atual()
+    limite_seg = st.session_state.tempo_limite_seg
+    restante = max(0, limite_seg - decorrido)
 
+    # Ainda não iniciado: exibe 00:00:00 e apenas o botão Iniciar
+    if not st.session_state.cronometro_rodando:
+        mins_l, segs_l = divmod(limite_seg, 60)
+        horas_l, mins_l = divmod(mins_l, 60)
+
+        st.metric("⏱️ Cronômetro Zerado", "00:00:00")
+        st.caption(f"Limite: `{horas_l:02d}:{mins_l:02d}:{segs_l:02d}` • Inicia com o simulado.")
+
+        if st.button("▶️ Iniciar Cronômetro", key="btn_start_timer_side", type="primary", use_container_width=True):
+            st.session_state.cronometro_rodando = True
+            st.session_state.inicio_trecho_atual = time.time()
+            st.rerun()
+        return
+
+    # Já iniciado: contagem contínua sem botões de pausar ou zerar
     if restante <= 0:
         st.session_state.tempo_esgotado = True
-        st.session_state.tempo_final = st.session_state.tempo_limite_seg
+        st.session_state.tempo_final = limite_seg
+        st.session_state.cronometro_rodando = False
         finalizar_e_apurar_prova()
         st.rerun()
     else:
-        mins, segs = divmod(restante, 60)
-        horas, mins = divmod(mins, 60)
-        st.metric("⏳ Tempo Restante", f"{horas:02d}:{mins:02d}:{segs:02d}")
+        mins_d, segs_d = divmod(decorrido, 60)
+        horas_d, mins_d = divmod(mins_d, 60)
+
+        mins_r, segs_r = divmod(restante, 60)
+        horas_r, mins_r = divmod(mins_r, 60)
+
+        st.metric("⏱️ Tempo Decorrido", f"{horas_d:02d}:{mins_d:02d}:{segs_d:02d}")
+        st.caption(f"⏳ Restante: **{horas_r:02d}:{mins_r:02d}:{segs_r:02d}**")
+        st.caption("🔒 Cronômetro em andamento (sem pausa)")
+
         if restante <= 60:
-            st.error("⚠️ Menos de 1 minuto!")
+            st.error("⚠️ ALERTA: Menos de 1 minuto!")
 
 # ==============================================================================
-# 6. BARRA LATERAL (CARTÃO-RESPOSTA, METAS, EDITAL, PROVA REAL E FILTROS)
+# 6. BARRA LATERAL (CARTÃO-RESPOSTA TÁTICO, MISSÃO DIÁRIA, EDITAL E OPERAÇÕES)
 # ==============================================================================
 caderno_atual = carregar_caderno_erros()
 qtd_pendentes_caderno = len(caderno_atual)
@@ -761,7 +959,7 @@ with st.sidebar:
 
     if prova_em_andamento:
         st.divider()
-        st.header("🗺️ Cartão-Resposta")
+        st.header("📋 Cartão-Resposta Tático")
         qtd_resp = len(st.session_state.respostas_usuario)
         qtd_marc = len(st.session_state.marcadas_revisao)
         st.caption(f"✅ Respondidas: **{qtd_resp}/{total_questoes}** | 🚩 Revisar: **{qtd_marc}**")
@@ -789,12 +987,12 @@ with st.sidebar:
                         st.session_state.indice = idx_q
                         st.rerun()
 
-        st.caption("Legenda: 🔵 Atual | 🚩 Revisar | `1A` Respondida | `1` Em branco")
+        st.caption("Legenda: 🟢 Atual | 🚩 Revisar | `1A` Respondida | `1` Em branco")
 
     st.divider()
-    st.header("🎯 Meta Diária")
+    st.header("🎯 Missão Diária")
     nova_meta = st.number_input(
-        "Questões por dia:",
+        "Alvo de questões por dia:",
         min_value=5,
         max_value=200,
         value=int(config_atual.get("meta_diaria", 20)),
@@ -806,7 +1004,7 @@ with st.sidebar:
         st.rerun()
 
     st.divider()
-    st.header("📄 Material Oficial")
+    st.header("📄 Documento Oficial")
     if os.path.exists(CAMINHO_EDITAL):
         with open(CAMINHO_EDITAL, "rb") as arquivo_pdf:
             st.download_button(
@@ -817,22 +1015,22 @@ with st.sidebar:
                 use_container_width=True
             )
     else:
-        st.info("💡 Para ativar o download, salve o PDF como **edital_esa.pdf** na pasta do app.")
+        st.info("💡 Salve o PDF como **edital_esa.pdf** na pasta para ativar.")
 
     st.divider()
-    st.header("🎖️ Simulado Oficial")
+    st.header("🎖️ Operação Real")
     if st.button(
         "🎖️ Iniciar Prova Real (ESA)",
         type="primary",
         use_container_width=True,
-        help="50 questões nos moldes da ESA, 4h de duração e gabarito revelado somente no final."
+        help="50 questões nos moldes oficiais da ESA, 4h de duração e cronômetro contínuo."
     ):
         iniciar_prova_real()
         st.rerun()
 
     st.divider()
-    st.header("🧠 Caderno de Erros")
-    st.metric("Questões Pendentes", f"{qtd_pendentes_caderno} questões")
+    st.header("🧠 Caderno de Baixas")
+    st.metric("Alvos Pendentes", f"{qtd_pendentes_caderno} questões")
     if qtd_pendentes_caderno > 0:
         if st.button(
             f"🧠 Treinar Meus Erros ({qtd_pendentes_caderno})",
@@ -841,14 +1039,14 @@ with st.sidebar:
             iniciar_treino_caderno_erros()
             st.rerun()
     else:
-        st.caption("✅ Nenhuma questão pendente no caderno de erros!")
+        st.caption("✅ Nenhuma pendência no caderno de baixas!")
 
     st.divider()
-    st.header("📚 Banco de Questões")
+    st.header("📚 Arsenal de Questões")
     total_banco = len(banco_completo)
-    st.metric("Total Armazenado", f"{total_banco} questões")
+    st.metric("Munição Disponível", f"{total_banco} questões")
 
-    with st.expander("📊 Ver contagem detalhada"):
+    with st.expander("📊 Ver efetivo por matéria"):
         st.markdown("**Por Matéria:**")
         for mat in materias_disponiveis:
             qtd_mat = sum(1 for q in banco_completo if q["materia"] == mat)
@@ -856,10 +1054,10 @@ with st.sidebar:
 
         st.markdown("**Por Nível:**")
         for niv in NIVEIS_ORDEM:
-            qtd_niv = sum(1 for q in banco_completo if q["nivel"] == niv)
+            qtd_niv = sum(1 for q in banco_completo if normalizar_nivel(q["nivel"]) == niv)
             st.write(f"• {ICONES_NIVEL[niv]}: **{qtd_niv}**")
 
-    if st.button("🔄 Sincronizar Banco", use_container_width=True):
+    if st.button("🔄 Sincronizar Arsenal", use_container_width=True):
         st.rerun()
 
     st.divider()
@@ -872,7 +1070,7 @@ with st.sidebar:
         placeholder="Selecione pelo menos uma..."
     )
 
-    niveis_disponiveis = [n for n in NIVEIS_ORDEM if any(q["nivel"] == n for q in banco_completo)]
+    niveis_disponiveis = [n for n in NIVEIS_ORDEM if any(normalizar_nivel(q["nivel"]) == n for q in banco_completo)]
     niveis_escolhidos = st.multiselect(
         "Nível de dificuldade:",
         options=niveis_disponiveis,
@@ -881,13 +1079,13 @@ with st.sidebar:
     )
 
     modo_escada = st.checkbox(
-        "📈 Modo Progressivo (Iniciante → Avançado)",
+        "📈 Modo Progressivo (Básico → Avançado)",
         value=True
     )
 
     total_disponivel = len([
         q for q in banco_completo
-        if q["materia"] in materias_escolhidas and q["nivel"] in niveis_escolhidos
+        if q["materia"] in materias_escolhidas and normalizar_nivel(q["nivel"]) in niveis_escolhidos
     ])
 
     if total_disponivel > 0:
@@ -903,42 +1101,54 @@ with st.sidebar:
             )
 
         tempo_escolhido = st.number_input(
-            "Tempo de prova (minutos):",
+            "Tempo de missão (minutos):",
             min_value=1,
             max_value=300,
             value=qtd_escolhida * 3,
             step=1
         )
 
-        if st.button("🚀 Iniciar Treino com Filtros", use_container_width=True):
+        if st.button("🚀 Iniciar Operação", use_container_width=True):
             iniciar_novo_simulado(
                 materias_escolhidas,
                 niveis_escolhidos,
                 qtd_escolhida,
                 tempo_escolhido,
-                modo_escada
+                modo_escada,
+                iniciar_cronometro_agora=True
             )
             st.rerun()
     else:
-        st.warning("⚠️ Nenhuma questão encontrada com essa combinação de matéria e nível.")
+        st.warning("⚠️ Nenhuma questão encontrada com essa combinação.")
+
+    st.markdown('<div class="rodape-criador">Criado by Pedro H Ferreira S.</div>', unsafe_allow_html=True)
 
 # ==============================================================================
-# 7. ÁREA PRINCIPAL: PAINEL DE METAS / CRONOGRAMA INTELIGENTE + 4 ABAS
+# 7. ÁREA PRINCIPAL: PATENTE, BOLETIM DE MISSÃO, RADAR DE FRAQUEZAS E 4 ABAS
 # ==============================================================================
 eh_prova_real = st.session_state.get("modo_prova_real", False)
 eh_caderno_erros = st.session_state.get("modo_caderno_erros", False)
 eh_recomendado = st.session_state.get("modo_recomendado", False)
 
 if eh_prova_real:
-    st.title("🎖️ Prova Real - Concurso ESA")
+    st.title("🎖️ OPERAÇÃO REAL — CONCURSO ESA")
 elif eh_caderno_erros:
-    st.title("🧠 Revisão Inteligente - Caderno de Erros")
+    st.title("🧠 NEUTRALIZAÇÃO DE ERROS — ESA")
 elif eh_recomendado:
-    st.title("🎯 Treino Inteligente - Foco nas Fraquezas")
+    st.title("📡 MISSÃO TÁTICA — FOCO NAS FRAQUEZAS")
 else:
-    st.title("🪖 Simulado Preparatório - ESA")
+    st.title("⚔️ SIMULADO PREPARATÓRIO — ESA")
 
 historico_geral = carregar_historico()
+patente_nome, patente_detalhes, patente_progresso = calcular_patente_militar(historico_geral)
+
+st.markdown(f"""
+<div class="badge-patente">
+    <div class="badge-patente-titulo">PATENTE ATUAL: {patente_nome}</div>
+    <div class="badge-patente-sub">{patente_detalhes}</div>
+</div>
+""", unsafe_allow_html=True)
+
 meta_dia_valor = int(config_atual.get("meta_diaria", 20))
 feitas_hoje, ofensiva_atual, recorde_ofensiva = calcular_metas_e_ofensiva(historico_geral, meta_dia_valor)
 ranking_fraquezas, plano_dia_inteligente = gerar_plano_estudos_inteligente(
@@ -953,20 +1163,19 @@ with st.container(border=True):
     with col_m1:
         faltam_hoje = max(0, meta_dia_valor - feitas_hoje)
         if faltam_hoje == 0:
-            st.markdown(f"🎯 **Meta Diária Concluída!** ({feitas_hoje}/{meta_dia_valor} questões hoje)")
+            st.markdown(f"🎯 **Missão Diária Cumprida!** ({feitas_hoje}/{meta_dia_valor} questões)")
         else:
-            st.markdown(f"🎯 **Meta de Hoje:** {feitas_hoje} / {meta_dia_valor} questões *(faltam {faltam_hoje})*")
+            st.markdown(f"🎯 **Ordem do Dia:** {feitas_hoje} / {meta_dia_valor} questões *(faltam {faltam_hoje})*")
         st.progress(min(1.0, feitas_hoje / meta_dia_valor))
 
     with col_m2:
         sufixo_dia = "dia" if ofensiva_atual == 1 else "dias"
-        st.metric("🔥 Ofensiva Atual", f"{ofensiva_atual} {sufixo_dia}")
+        st.metric("🔥 Dias em Operação", f"{ofensiva_atual} {sufixo_dia}")
 
     with col_m3:
         sufixo_rec = "dia" if recorde_ofensiva == 1 else "dias"
         st.metric("🏆 Recorde", f"{recorde_ofensiva} {sufixo_rec}")
 
-    # --- RESUMO RÁPIDO DO TREINO RECOMENDADO DO DIA ---
     if plano_dia_inteligente:
         resumo_itens = []
         for p in plano_dia_inteligente:
@@ -976,18 +1185,18 @@ with st.container(border=True):
         st.divider()
         col_rec_txt, col_rec_btn = st.columns([2.2, 1.3])
         with col_rec_txt:
-            st.caption("🧭 **Recomendação Inteligente do Dia (baseada nas suas fraquezas):**")
+            st.caption("📡 **Radar Tático (Diretriz de Estudo Recomendada):**")
             st.markdown(" • ".join(resumo_itens))
         with col_rec_btn:
-            if st.button("🎯 Iniciar Treino Recomendado", type="primary", use_container_width=True):
+            if st.button("🎯 Iniciar Missão Recomendada", type="primary", use_container_width=True):
                 iniciar_treino_recomendado(plano_dia_inteligente)
                 st.rerun()
 
 aba_simulado, aba_caderno, aba_evolucao, aba_editor = st.tabs([
-    "📝 Simulado Atual",
-    f"🧠 Caderno de Erros ({qtd_pendentes_caderno})",
-    "📈 Histórico e Evolução",
-    "➕ Gerenciar Questões"
+    "📝 Campo de Prova",
+    f"🧠 Caderno de Baixas ({qtd_pendentes_caderno})",
+    "📡 Radar & Evolução",
+    "➕ Arsenal de Questões"
 ])
 
 # ------------------------------------------------------------------------------
@@ -997,26 +1206,37 @@ with aba_simulado:
     indice_atual = st.session_state.indice
 
     if total_questoes == 0:
-        st.info("👈 Configure as matérias na barra lateral, inicie a Prova Real ou treine seu Caderno de Erros.")
+        st.info("👈 Configure as matérias na barra lateral, inicie a Operação Real ou treine seu Caderno de Baixas.")
 
     elif not st.session_state.get("prova_finalizada", False) and not st.session_state.tempo_esgotado:
+        if not st.session_state.cronometro_rodando:
+            c_t_info, c_t_btn = st.columns([2.2, 1.2])
+            with c_t_info:
+                st.info("⏱️ Cronômetro zerado (`00:00:00`). Inicia automaticamente ao começar um simulado ou ao confirmar a 1ª questão.")
+            with c_t_btn:
+                if st.button("▶️ Iniciar Agora", key="btn_start_timer_main", type="primary", use_container_width=True):
+                    st.session_state.cronometro_rodando = True
+                    st.session_state.inicio_trecho_atual = time.time()
+                    st.rerun()
+
         q = st.session_state.questoes[indice_atual]
+        nivel_q_atual = normalizar_nivel(q["nivel"])
         qtd_respondidas = len(st.session_state.respostas_usuario)
 
         st.progress(
             qtd_respondidas / total_questoes,
-            text=f"Visualizando Questão {indice_atual + 1} de {total_questoes} | Respondidas: {qtd_respondidas}/{total_questoes}"
+            text=f"Alvo {indice_atual + 1} de {total_questoes} | Concluídos: {qtd_respondidas}/{total_questoes}"
         )
 
         col_mat, col_niv, col_flag = st.columns([3, 1.5, 1.5])
         col_mat.subheader(f"Questão {indice_atual + 1} — {q['materia']}")
 
         if not eh_prova_real:
-            col_niv.markdown(f"#### {ICONES_NIVEL.get(q['nivel'], q['nivel'])}")
+            col_niv.markdown(f"#### {ICONES_NIVEL.get(nivel_q_atual, nivel_q_atual)}")
 
         ja_marcada = indice_atual in st.session_state.marcadas_revisao
         texto_flag = "🚩 Marcada" if ja_marcada else "🏳️ Revisar"
-        if col_flag.button(texto_flag, key=f"flag_btn_{indice_atual}", use_container_width=True, help="Destaca esta questão no Cartão-Resposta para revisar antes de entregar."):
+        if col_flag.button(texto_flag, key=f"flag_btn_{indice_atual}", use_container_width=True, help="Destaca esta questão no Cartão-Resposta Tático."):
             if ja_marcada:
                 st.session_state.marcadas_revisao.remove(indice_atual)
             else:
@@ -1027,7 +1247,7 @@ with aba_simulado:
             info_q = caderno_atual.get(q.get("id", ""), {})
             acertos_seg = info_q.get("acertos_seguidos", 0)
             vezes_err = info_q.get("vezes_errada", 1)
-            st.caption(f"🎯 Progresso para dominar esta questão: **{acertos_seg}/2 acertos seguidos** (Errada {vezes_err}x anteriormente)")
+            st.caption(f"🎯 Progresso de neutralização: **{acertos_seg}/2 acertos seguidos** (Errada {vezes_err}x anteriormente)")
 
         st.markdown(f"**{q['pergunta']}**")
 
@@ -1043,11 +1263,13 @@ with aba_simulado:
             key=f"radio_{indice_atual}_{id(st.session_state.questoes)}"
         )
 
-        # --- FLUXO DO MODO PROVA REAL ---
         if eh_prova_real:
             if escolha != resposta_salva:
                 if escolha is not None:
                     st.session_state.respostas_usuario[indice_atual] = escolha
+                    if not st.session_state.cronometro_rodando:
+                        st.session_state.cronometro_rodando = True
+                        st.session_state.inicio_trecho_atual = time.time()
                     st.rerun()
 
             col_limpar, _ = st.columns([1, 2])
@@ -1056,15 +1278,17 @@ with aba_simulado:
                     del st.session_state.respostas_usuario[indice_atual]
                     st.rerun()
 
-            st.caption("🔒 Modo Prova Real: navegue livremente pelo Cartão-Resposta à esquerda e entregue a prova quando terminar.")
+            st.caption("🔒 Modo Operação Real: navegue pelo Cartão-Resposta Tático e entregue ao concluir.")
 
-        # --- FLUXO DO MODO TREINO / CADERNO DE ERROS / RECOMENDADO ---
         else:
             if not ja_confirmada_treino:
-                if st.button("✅ Confirmar Resposta", type="primary"):
+                if st.button("✅ Confirmar Disparo", type="primary"):
                     if escolha is None:
-                        st.warning("⚠️ Selecione uma alternativa para confirmar ou use os botões abaixo para pular.")
+                        st.warning("⚠️ Selecione uma alternativa para confirmar ou use os botões abaixo para avançar.")
                     else:
+                        if not st.session_state.cronometro_rodando:
+                            st.session_state.cronometro_rodando = True
+                            st.session_state.inicio_trecho_atual = time.time()
                         st.session_state.respostas_usuario[indice_atual] = escolha
                         acertou = (escolha[0] == q["correta"])
                         status_cad = registrar_resposta_no_caderno(q, acertou)
@@ -1074,29 +1298,28 @@ with aba_simulado:
                 acertou_q = (resposta_salva[0] == q["correta"])
                 status_c = st.session_state.questoes_confirmadas[indice_atual]
                 if acertou_q:
-                    st.success("✅ Resposta Correta!")
+                    st.success("✅ Alvo Neutralizado! Resposta Correta!")
                     if status_c == "dominada":
-                        st.success("🏆 **Questão Dominada!** Você acertou 2 vezes seguidas e ela saiu do Caderno de Erros!")
+                        st.success("🏆 **Questão Dominada!** Você acertou 2 vezes seguidas e ela saiu do Caderno de Baixas!")
                     elif status_c == "progresso_1_de_2":
-                        st.info("🎯 **Progresso no Caderno de Erros (1/2):** Acerte mais 1 vez seguida no próximo treino para eliminá-la!")
+                        st.info("🎯 **Progresso (1/2):** Acerte mais 1 vez seguida no próximo treino para eliminá-la!")
                 else:
-                    st.error(f"❌ Incorreto! A alternativa certa era a letra **{q['correta']}**.")
-                    st.warning("📌 Questão salva/atualizada no **Caderno de Erros Inteligente** (0/2).")
+                    st.error(f"❌ Falha no Alvo! A alternativa certa era a letra **{q['correta']}**.")
+                    st.warning("📌 Questão registrada no **Caderno de Baixas** (0/2).")
 
-                st.info(f"💡 **Explicação:** {q['explicacao']}")
+                st.info(f"💡 **Briefing / Resolução:** {q['explicacao']}")
 
-        # --- RASCUNHO E CALCULADORA RÁPIDA NA TELA ---
         if "rascunhos" not in st.session_state:
             st.session_state.rascunhos = {}
 
         tem_rascunho_salvo = bool(st.session_state.rascunhos.get(indice_atual, "").strip())
-        titulo_rascunho = "📝 Rascunho e Calculadora Rápida (com anotações)" if tem_rascunho_salvo else "📝 Rascunho e Calculadora Rápida"
+        titulo_rascunho = "📝 Caderneta de Campanha & Calculadora (com anotações)" if tem_rascunho_salvo else "📝 Caderneta de Campanha & Calculadora"
 
         with st.expander(titulo_rascunho, expanded=False):
             col_calc1, col_calc2 = st.columns([3, 1.5])
             with col_calc1:
                 expr_calc = st.text_input(
-                    "Calculadora rápida:",
+                    "Calculadora tática:",
                     placeholder="Ex: (15 * 8) / 2  |  2**5  |  sqrt(144)",
                     key=f"calc_input_{indice_atual}_{id(st.session_state.questoes)}"
                 )
@@ -1118,10 +1341,10 @@ with aba_simulado:
 
             texto_atual_rascunho = st.session_state.rascunhos.get(indice_atual, "")
             novo_rascunho = st.text_area(
-                f"Folha de rascunho — Questão {indice_atual + 1}:",
+                f"Anotações — Questão {indice_atual + 1}:",
                 value=texto_atual_rascunho,
                 height=110,
-                placeholder="Anote aqui fórmulas, equações ou passos intermediários...",
+                placeholder="Anote fórmulas, equações ou cálculos...",
                 key=f"rascunho_area_{indice_atual}_{id(st.session_state.questoes)}"
             )
             if novo_rascunho != texto_atual_rascunho:
@@ -1129,7 +1352,6 @@ with aba_simulado:
 
         st.divider()
 
-        # --- BARRA DE NAVEGAÇÃO INFERIOR ---
         nav1, nav2, nav3 = st.columns([1, 1, 1.4])
 
         with nav1:
@@ -1143,7 +1365,7 @@ with aba_simulado:
                 st.rerun()
 
         with nav3:
-            if st.button("🏁 Entregar Prova", type="primary", use_container_width=True):
+            if st.button("🏁 Encerrar Missão", type="primary", use_container_width=True):
                 em_branco = total_questoes - len(st.session_state.respostas_usuario)
                 if em_branco > 0 and not st.session_state.get("confirmar_entrega_branco", False):
                     st.session_state.confirmar_entrega_branco = True
@@ -1156,41 +1378,41 @@ with aba_simulado:
         if st.session_state.get("confirmar_entrega_branco", False):
             em_branco = total_questoes - len(st.session_state.respostas_usuario)
             st.warning(
-                f"⚠️ Atenção: você ainda tem **{em_branco}** questão(ões) em branco "
+                f"⚠️ Atenção: ainda há **{em_branco}** questão(ões) em branco "
                 f"e **{len(st.session_state.marcadas_revisao)}** marcada(s) para revisão."
             )
             c_conf1, c_conf2 = st.columns(2)
-            if c_conf1.button("✔️ Entregar Mesmo Assim", type="primary", use_container_width=True):
+            if c_conf1.button("✔️ Encerrar Mesmo Assim", type="primary", use_container_width=True):
                 st.session_state.confirmar_entrega_branco = False
                 finalizar_e_apurar_prova()
                 st.rerun()
-            if c_conf2.button("↩️ Voltar e Revisar", use_container_width=True):
+            if c_conf2.button("↩️ Voltar ao Campo", use_container_width=True):
                 st.session_state.confirmar_entrega_branco = False
                 st.rerun()
 
-    # --- TELA DE RELATÓRIO FINAL ---
+    # --- TELA DE RELATÓRIO DE COMBATE ---
     else:
         if not st.session_state.get("prova_finalizada", False):
             finalizar_e_apurar_prova()
 
         if st.session_state.tempo_esgotado:
-            st.error("⏰ **TEMPO ESGOTADO!** A prova foi encerrada automaticamente.")
+            st.error("⏰ **TEMPO ESGOTADO!** A operação foi encerrada automaticamente.")
         else:
-            st.progress(1.0, text="Prova Concluída!")
+            st.progress(1.0, text="Missão Concluída!")
             st.balloons()
 
         percentual = (st.session_state.acertos / total_questoes) * 100
-        tempo_total = st.session_state.tempo_final or int(time.time() - st.session_state.inicio_prova)
+        tempo_total = st.session_state.tempo_final if st.session_state.tempo_final is not None else obter_tempo_decorrido_atual()
         mins_t, segs_t = divmod(tempo_total, 60)
         horas_t, mins_t = divmod(mins_t, 60)
         tempo_formatado = f"{horas_t:02d}:{mins_t:02d}:{segs_t:02d}"
 
         if eh_prova_real:
-            nome_modo = "Prova Real (ESA)"
+            nome_modo = "Operação Real (ESA)"
         elif eh_caderno_erros:
-            nome_modo = "Revisão Caderno de Erros"
+            nome_modo = "Neutralização de Baixas"
         elif eh_recomendado:
-            nome_modo = "Treino Recomendado do Dia"
+            nome_modo = "Missão Recomendada do Dia"
         else:
             nome_modo = "Treino Personalizado"
 
@@ -1219,11 +1441,11 @@ with aba_simulado:
                 st.session_state.resultado_salvo = True
                 st.rerun()
 
-        st.header("📊 Relatório Final de Desempenho")
+        st.header("🎖️ Relatório de Combate")
 
         col1, col2, col3 = st.columns(3)
-        col1.metric("Nota Final", f"{percentual:.1f}%")
-        col2.metric("Acertos", f"{st.session_state.acertos} / {total_questoes}")
+        col1.metric("Aproveitamento", f"{percentual:.1f}%")
+        col2.metric("Alvos Acertados", f"{st.session_state.acertos} / {total_questoes}")
         col3.metric("Tempo Total", tempo_formatado)
 
         if st.session_state.desempenho:
@@ -1249,7 +1471,7 @@ with aba_simulado:
         st.subheader("📝 Revisão de Erros e Questões em Branco")
 
         if st.session_state.erros:
-            st.write(f"Você teve **{len(st.session_state.erros)}** erro(s) ou questão(ões) em branco:")
+            st.write(f"Você teve **{len(st.session_state.erros)}** falha(s) ou questão(ões) em branco:")
 
             texto_relatorio_erros = montar_texto_erros_sessao(
                 st.session_state.erros,
@@ -1265,72 +1487,72 @@ with aba_simulado:
             col_exp1, col_exp2 = st.columns(2)
             with col_exp1:
                 st.download_button(
-                    label="📄 Baixar Erros da Sessão (.TXT)",
+                    label="📄 Baixar Relatório (.TXT)",
                     data=texto_relatorio_erros.encode("utf-8"),
-                    file_name=f"revisao_esa_{carimbo_data}.txt",
+                    file_name=f"relatorio_esa_{carimbo_data}.txt",
                     mime="text/plain",
                     use_container_width=True
                 )
             with col_exp2:
                 st.download_button(
-                    label="📕 Baixar Erros da Sessão (.PDF)",
+                    label="📕 Baixar Relatório (.PDF)",
                     data=pdf_relatorio_erros,
-                    file_name=f"revisao_esa_{carimbo_data}.pdf",
+                    file_name=f"relatorio_esa_{carimbo_data}.pdf",
                     mime="application/pdf",
                     use_container_width=True
                 )
 
             for erro in st.session_state.erros:
-                titulo_erro = f"❌ Questão {erro['numero']} — {erro['materia']} ({erro['nivel']})"
+                titulo_erro = f"❌ Questão {erro['numero']} — {erro['materia']} ({normalizar_nivel(erro['nivel'])})"
                 with st.expander(titulo_erro, expanded=True):
                     st.markdown(f"**Enunciado:** {erro['pergunta']}")
                     st.error(f"**Sua resposta:** {erro['sua_resposta']}")
                     st.success(f"**Resposta correta:** {erro['correta']}")
-                    st.info(f"💡 **Explicação:** {erro['explicacao']}")
+                    st.info(f"💡 **Briefing:** {erro['explicacao']}")
         elif st.session_state.acertos > 0:
-            st.success("🏆 Parabéns! Você gabaritou esta sessão e não cometeu nenhum erro!")
+            st.success("🏆 Missão Perfeita! Você gabaritou esta operação sem nenhuma baixa!")
 
         st.divider()
         if eh_prova_real:
-            if st.button("🔄 Realizar Nova Prova Real (ESA)", type="primary"):
+            if st.button("🔄 Realizar Nova Operação Real (ESA)", type="primary"):
                 iniciar_prova_real()
                 st.rerun()
         elif eh_caderno_erros:
             if len(carregar_caderno_erros()) > 0:
-                if st.button("🧠 Continuar Treinando Caderno de Erros", type="primary"):
+                if st.button("🧠 Continuar Neutralizando Erros", type="primary"):
                     iniciar_treino_caderno_erros()
                     st.rerun()
             else:
-                st.success("🎉 Você zerou todas as pendências do seu Caderno de Erros!")
+                st.success("🎉 Todas as pendências do Caderno de Baixas foram eliminadas!")
         elif eh_recomendado:
-            if st.button("🎯 Gerar Novo Treino Recomendado Atualizado", type="primary"):
+            if st.button("🎯 Gerar Nova Missão Recomendada", type="primary"):
                 _, plano_atualizado = gerar_plano_estudos_inteligente(
                     carregar_historico(), carregar_caderno_erros(), materias_disponiveis, meta_dia_valor
                 )
                 iniciar_treino_recomendado(plano_atualizado)
                 st.rerun()
         else:
-            if st.button("🔄 Refazer Mesmo Simulado", type="primary"):
+            if st.button("🔄 Refazer Mesma Operação", type="primary"):
                 materias_atuais = list(set(q["materia"] for q in st.session_state.questoes))
-                niveis_atuais = list(set(q["nivel"] for q in st.session_state.questoes))
+                niveis_atuais = list(set(normalizar_nivel(q["nivel"]) for q in st.session_state.questoes))
                 tempo_min = max(1, st.session_state.tempo_limite_seg // 60)
-                iniciar_novo_simulado(materias_atuais, niveis_atuais, total_questoes, tempo_min, True)
+                iniciar_novo_simulado(materias_atuais, niveis_atuais, total_questoes, tempo_min, True, iniciar_cronometro_agora=True)
                 st.rerun()
 
 # ------------------------------------------------------------------------------
-# ABA 2: CADERNO DE ERROS INTELIGENTE (REPETIÇÃO ESPAÇADA + EXPORTAÇÃO)
+# ABA 2: CADERNO DE BAIXAS (REPETIÇÃO ESPAÇADA)
 # ------------------------------------------------------------------------------
 with aba_caderno:
-    st.header("🧠 Caderno de Erros Inteligente")
+    st.header("🧠 Caderno de Baixas & Revisão Tática")
     st.markdown(
-        "Toda questão que você errar nos simulados fica armazenada aqui. "
-        "Para eliminá-la do caderno, você precisa acertá-la **2 vezes seguidas**."
+        "Toda questão errada fica registrada neste caderno. "
+        "Para neutralizá-la definitivamente, acerte-a **2 vezes seguidas**."
     )
 
     caderno = carregar_caderno_erros()
 
     if not caderno:
-        st.success("🏆 Seu Caderno de Erros está vazio! Nenhuma questão pendente de revisão.")
+        st.success("🏆 Caderno limpo! Nenhuma questão pendente de revisão.")
     else:
         lista_caderno = list(caderno.values())
         lista_caderno.sort(key=lambda x: (x["acertos_seguidos"], -x["vezes_errada"]))
@@ -1340,9 +1562,9 @@ with aba_caderno:
         quase_dominadas = sum(1 for x in lista_caderno if x["acertos_seguidos"] == 1)
         c2.metric("Quase Dominadas (1/2)", quase_dominadas)
         total_reincidencias = sum(x["vezes_errada"] for x in lista_caderno)
-        c3.metric("Total de Erros Acumulados", total_reincidencias)
+        c3.metric("Erros Acumulados", total_reincidencias)
 
-        if st.button(f"🚀 Iniciar Treino Focado nos {len(lista_caderno)} Erros", type="primary", use_container_width=True):
+        if st.button(f"🚀 Iniciar Treino Focado nos {len(lista_caderno)} Alvos", type="primary", use_container_width=True):
             iniciar_treino_caderno_erros()
             st.rerun()
 
@@ -1355,7 +1577,7 @@ with aba_caderno:
             st.download_button(
                 label="📄 Exportar Caderno (.TXT)",
                 data=texto_caderno_exp.encode("utf-8"),
-                file_name=f"caderno_erros_esa_{data_hoje_arq}.txt",
+                file_name=f"caderno_esa_{data_hoje_arq}.txt",
                 mime="text/plain",
                 use_container_width=True
             )
@@ -1363,7 +1585,7 @@ with aba_caderno:
             st.download_button(
                 label="📕 Exportar Caderno (.PDF)",
                 data=pdf_caderno_exp,
-                file_name=f"caderno_erros_esa_{data_hoje_arq}.pdf",
+                file_name=f"caderno_esa_{data_hoje_arq}.pdf",
                 mime="application/pdf",
                 use_container_width=True
             )
@@ -1382,7 +1604,7 @@ with aba_caderno:
                 continue
 
             status_badge = "🟡 1/2 acertos" if item["acertos_seguidos"] == 1 else "🔴 0/2 acertos"
-            titulo_card = f"{status_badge} | {item['materia']} ({item['nivel']}) — Errada {item['vezes_errada']}x"
+            titulo_card = f"{status_badge} | {item['materia']} ({normalizar_nivel(item['nivel'])}) — Errada {item['vezes_errada']}x"
 
             with st.expander(titulo_card):
                 st.markdown(f"**Enunciado:** {item['pergunta']}")
@@ -1391,40 +1613,39 @@ with aba_caderno:
                         st.success(f"✅ {alt}")
                     else:
                         st.write(f"• {alt}")
-                st.info(f"💡 **Explicação:** {item['explicacao']}")
-                st.caption(f"Último erro registrado em: {item['ultimo_erro']}")
+                st.info(f"💡 **Briefing:** {item['explicacao']}")
+                st.caption(f"Último registro em: {item['ultimo_erro']}")
 
         st.divider()
-        with st.expander("🗑️ Gerenciar Caderno de Erros"):
+        with st.expander("🗑️ Gerenciar Caderno"):
             st.warning("Esta ação apaga todas as questões salvas no arquivo caderno_erros.json.")
-            if st.button("🗑️ Zerar Caderno de Erros"):
+            if st.button("🗑️ Zerar Caderno de Baixas"):
                 limpar_caderno_erros()
                 st.rerun()
 
 # ------------------------------------------------------------------------------
-# ABA 3: HISTÓRICO, CRONOGRAMA INTELIGENTE E GRÁFICOS DE EVOLUÇÃO
+# ABA 3: RADAR TÁTICO E EVOLUÇÃO
 # ------------------------------------------------------------------------------
 with aba_evolucao:
-    st.header("🧭 Cronograma Inteligente (Diagnóstico de Fraquezas)")
+    st.header("📡 Radar Tático (Diagnóstico de Vulnerabilidades)")
     st.markdown(
-        "Com base no seu histórico e no seu Caderno de Erros, o sistema prioriza as matérias com menor taxa de acerto "
-        "e monta seu treino diário ideal automaticamente."
+        "O sistema analisa seu histórico e seu Caderno de Baixas para priorizar as frentes com menor taxa de acerto."
     )
 
     if ranking_fraquezas:
         tabela_prioridades = []
         for idx_p, r_item in enumerate(ranking_fraquezas, start=1):
             if r_item["taxa"] < 0:
-                status_dom = "⚪ Ainda não praticada"
+                status_dom = "⚪ Setor não explorado"
                 aproveitamento_str = "—"
             elif r_item["taxa"] < 60:
-                status_dom = "🔴 Crítica (Prioridade Máxima)"
+                status_dom = "🔴 Crítico (Prioridade Máxima)"
                 aproveitamento_str = f"{r_item['taxa']:.1f}% ({r_item['acertos']}/{r_item['total']})"
             elif r_item["taxa"] < 80:
-                status_dom = "🟡 Em Desenvolvimento"
+                status_dom = "🟡 Em Consolidação"
                 aproveitamento_str = f"{r_item['taxa']:.1f}% ({r_item['acertos']}/{r_item['total']})"
             else:
-                status_dom = "🟢 Consolidada"
+                status_dom = "🟢 Setor Dominado"
                 aproveitamento_str = f"{r_item['taxa']:.1f}% ({r_item['acertos']}/{r_item['total']})"
 
             tabela_prioridades.append({
@@ -1432,27 +1653,27 @@ with aba_evolucao:
                 "Matéria": r_item["materia"],
                 "Aproveitamento": aproveitamento_str,
                 "Erros Pendentes": r_item["pendentes"],
-                "Diagnóstico": status_dom
+                "Status": status_dom
             })
         st.dataframe(tabela_prioridades, use_container_width=True, hide_index=True)
 
         if plano_dia_inteligente:
             with st.container(border=True):
-                st.subheader(f"📋 Plano Sugerido para Hoje ({meta_dia_valor} questões)")
+                st.subheader(f"📋 Ordem de Missão Sugerida ({meta_dia_valor} questões)")
                 for p in plano_dia_inteligente:
                     niveis_str = " + ".join(p["niveis"])
                     st.write(f"• **{p['qtd']} questões de {p['materia']}** — Foco nos níveis: *{niveis_str}*")
 
-                if st.button("🎯 Iniciar Treino Recomendado do Dia Agora", type="primary", use_container_width=True, key="btn_rec_aba3"):
+                if st.button("🎯 Iniciar Missão Recomendada Agora", type="primary", use_container_width=True, key="btn_rec_aba3"):
                     iniciar_treino_recomendado(plano_dia_inteligente)
                     st.rerun()
 
     st.divider()
-    st.header("📈 Histórico e Evolução de Desempenho")
+    st.header("📈 Histórico de Operações")
     historico = historico_geral
 
     if not historico:
-        st.info("📭 Nenhum simulado concluído ainda. Finalize um simulado na primeira aba para acompanhar sua evolução!")
+        st.info("📭 Nenhuma operação concluída ainda. Finalize um simulado para acompanhar sua evolução!")
     else:
         total_simulados = len(historico)
         media_geral = sum(item["nota_percentual"] for item in historico) / total_simulados
@@ -1460,14 +1681,14 @@ with aba_evolucao:
         total_q_resolvidas = sum(item["total_questoes"] for item in historico)
 
         m1, m2, m3, m4 = st.columns(4)
-        m1.metric("Simulados Feitos", total_simulados)
+        m1.metric("Operações", total_simulados)
         m2.metric("Média Geral", f"{media_geral:.1f}%")
         m3.metric("Melhor Nota", f"{melhor_nota:.1f}%")
         m4.metric("Questões Feitas", total_q_resolvidas)
 
         st.divider()
 
-        st.subheader("📉 Evolução da Nota (%) por Simulado")
+        st.subheader("📉 Evolução da Nota (%) por Operação")
         dados_grafico_linha = {
             f"#{i + 1} ({item['data'][:5]})": item["nota_percentual"]
             for i, item in enumerate(historico)
@@ -1493,12 +1714,12 @@ with aba_evolucao:
 
         st.divider()
 
-        st.subheader("🗂️ Registro Completo de Simulados")
+        st.subheader("🗂️ Registro Completo de Operações")
         tabela_historico = []
         for idx, item in enumerate(reversed(historico), start=1):
             numero_real = total_simulados - idx + 1
             tabela_historico.append({
-                "Simulado": f"#{numero_real}",
+                "Operação": f"#{numero_real}",
                 "Data / Hora": item["data"],
                 "Modo": item["modo"],
                 "Acertos": f"{item['acertos']} / {item['total_questoes']}",
@@ -1515,13 +1736,13 @@ with aba_evolucao:
                 st.rerun()
 
 # ------------------------------------------------------------------------------
-# ABA 4: EDITOR VISUAL E IMPORTAÇÃO EM LOTE DE QUESTÕES
+# ABA 4: ARSENAL E IMPORTAÇÃO EM LOTE DE QUESTÕES
 # ------------------------------------------------------------------------------
 with aba_editor:
-    st.header("📥 Importação Rápida em Lote (JSON)")
+    st.header("📥 Abastecimento Rápido em Lote (JSON)")
     st.markdown(
         "Cole um pacote JSON com várias questões (ou envie um arquivo `.json`) para adicionar tudo de uma vez ao **`questoes.json`**, "
-        "sem risco de quebrar a formatação e filtrando duplicadas automaticamente."
+        "filtrando duplicadas automaticamente."
     )
 
     modo_lote_colar, modo_lote_arquivo = st.tabs(["📋 Colar Texto JSON", "📂 Enviar Arquivo .json"])
@@ -1530,7 +1751,7 @@ with aba_editor:
         texto_lote = st.text_area(
             "Cole aqui o bloco JSON das questões:",
             height=180,
-            placeholder='[\n    {\n        "materia": "Matemática",\n        "nivel": "Iniciante",\n        "pergunta": "Quanto é $2 + 2$?",\n        "alternativas": ["A) 3", "B) 4", "C) 5", "D) 6", "E) 7"],\n        "correta": "B",\n        "explicacao": "2 + 2 = 4."\n    }\n]',
+            placeholder='[\n    {\n        "materia": "Matemática",\n        "nivel": "Básico",\n        "pergunta": "Quanto é $2 + 2$?",\n        "alternativas": ["A) 3", "B) 4", "C) 5", "D) 6", "E) 7"],\n        "correta": "B",\n        "explicacao": "2 + 2 = 4."\n    }\n]',
             key="input_lote_json"
         )
         if st.button("⚡ Importar Pacote JSON", type="primary", use_container_width=True):
@@ -1539,11 +1760,11 @@ with aba_editor:
                 st.error(f"❌ {mensagem}")
             else:
                 if qtd_add > 0:
-                    st.success(f"✅ **{qtd_add}** nova(s) questão(ões) importada(s) com sucesso! ({qtd_dup} duplicada(s) ignorada(s)).")
+                    st.success(f"✅ **{qtd_add}** nova(s) questão(ões) importada(s)! ({qtd_dup} duplicada(s) ignorada(s)).")
                     time.sleep(1.0)
                     st.rerun()
                 else:
-                    st.warning(f"⚠️ Nenhuma questão nova adicionada: todas as **{qtd_dup}** questões coladas já existiam no banco.")
+                    st.warning(f"⚠️ Nenhuma questão nova adicionada: todas as **{qtd_dup}** questões já existiam no banco.")
 
     with modo_lote_arquivo:
         arquivo_json_up = st.file_uploader("Selecione um arquivo .json com questões:", type=["json"])
@@ -1555,16 +1776,15 @@ with aba_editor:
                     st.error(f"❌ {mensagem}")
                 else:
                     if qtd_add > 0:
-                        st.success(f"✅ **{qtd_add}** nova(s) questão(ões) importada(s) do arquivo! ({qtd_dup} duplicada(s) ignorada(s)).")
+                        st.success(f"✅ **{qtd_add}** nova(s) questão(ões) importada(s)! ({qtd_dup} duplicada(s) ignorada(s)).")
                         time.sleep(1.0)
                         st.rerun()
                     else:
-                        st.warning(f"⚠️ Todas as **{qtd_dup}** questões desse arquivo já estão no seu banco.")
+                        st.warning(f"⚠️ Todas as **{qtd_dup}** questões desse arquivo já estão no arsenal.")
 
     st.divider()
 
     st.header("➕ Adicionar Questão Individual")
-    st.markdown("Preencha os campos abaixo para cadastrar uma única questão manualmente.")
 
     with st.form("form_nova_questao", clear_on_submit=True):
         col_f1, col_f2 = st.columns(2)
@@ -1575,7 +1795,7 @@ with aba_editor:
             nova_mat_digitada = st.text_input("Se escolheu 'Nova Matéria', digite o nome:")
 
         with col_f2:
-            nivel_selecionado = st.selectbox("Nível de Dificuldade:", options=NIVEIS_ORDEM, index=1)
+            nivel_selecionado = st.selectbox("Nível de Dificuldade:", options=NIVEIS_ORDEM, index=0)
             correta_selecionada = st.selectbox("Alternativa Correta:", options=["A", "B", "C", "D", "E"])
 
         enunciado_input = st.text_area(
@@ -1585,14 +1805,14 @@ with aba_editor:
         )
 
         st.markdown("**Alternativas:**")
-        alt_a = st.text_input("Alternativa A:", placeholder="Digite o texto da letra A (sem precisar colocar 'A)')")
+        alt_a = st.text_input("Alternativa A:", placeholder="Digite o texto da letra A")
         alt_b = st.text_input("Alternativa B:", placeholder="Digite o texto da letra B")
         alt_c = st.text_input("Alternativa C:", placeholder="Digite o texto da letra C")
         alt_d = st.text_input("Alternativa D:", placeholder="Digite o texto da letra D")
         alt_e = st.text_input("Alternativa E:", placeholder="Digite o texto da letra E")
 
         explicacao_input = st.text_area(
-            "Explicação / Resolução Comentada:",
+            "Briefing / Resolução Comentada:",
             placeholder="Explique o passo a passo da resposta correta...",
             height=90
         )
@@ -1621,7 +1841,7 @@ with aba_editor:
             ]
 
             if any(not c for c in campos_obrigatorios):
-                st.error("⚠️ Preencha todos os campos (matéria, enunciado, as 5 alternativas e a explicação) antes de salvar.")
+                st.error("⚠️ Preencha todos os campos antes de salvar.")
             else:
                 nova_questao = {
                     "materia": materia_final,
@@ -1645,7 +1865,7 @@ with aba_editor:
                     banco_atualizado = list(banco_completo)
                     banco_atualizado.append(nova_questao)
                     salvar_banco_questoes(banco_atualizado)
-                    st.success("✅ Questão salva com sucesso! O contador do banco já foi atualizado.")
+                    st.success("✅ Questão salva com sucesso no arsenal!")
                     time.sleep(0.8)
                     st.rerun()
 
@@ -1655,7 +1875,7 @@ with aba_editor:
 
     col_busca1, col_busca2 = st.columns([2, 1])
     with col_busca1:
-        termo_busca = st.text_input("Buscar por palavra-chave no enunciado:", placeholder="Ex: logaritmo, Vargas, crase...")
+        termo_busca = st.text_input("Buscar por palavra-chave:", placeholder="Ex: logaritmo, Vargas, crase...")
     with col_busca2:
         filtro_mat_editor = st.selectbox("Filtrar matéria:", options=["Todas"] + materias_disponiveis)
 
@@ -1665,25 +1885,25 @@ with aba_editor:
         and (not termo_busca.strip() or termo_busca.strip().lower() in q["pergunta"].lower())
     ]
 
-    st.caption(f"Exibindo **{len(questoes_filtradas_editor)}** de **{len(banco_completo)}** questões no banco.")
+    st.caption(f"Exibindo **{len(questoes_filtradas_editor)}** de **{len(banco_completo)}** questões no arsenal.")
 
     for idx_real, q_item in questoes_filtradas_editor[:30]:
         resumo_pergunta = q_item["pergunta"][:75] + ("..." if len(q_item["pergunta"]) > 75 else "")
-        with st.expander(f"#{idx_real + 1} | {q_item['materia']} ({q_item['nivel']}) — {resumo_pergunta}"):
+        with st.expander(f"#{idx_real + 1} | {q_item['materia']} ({normalizar_nivel(q_item['nivel'])}) — {resumo_pergunta}"):
             st.markdown(f"**Enunciado:** {q_item['pergunta']}")
             for alt in q_item["alternativas"]:
                 if alt.startswith(q_item["correta"]):
                     st.success(f"✅ {alt}")
                 else:
                     st.write(f"• {alt}")
-            st.info(f"💡 **Explicação:** {q_item['explicacao']}")
+            st.info(f"💡 **Briefing:** {q_item['explicacao']}")
 
             if st.button("🗑️ Excluir esta questão", key=f"del_q_{q_item['id']}_{idx_real}"):
                 novo_banco = [q for i, q in enumerate(banco_completo) if i != idx_real]
                 salvar_banco_questoes(novo_banco)
-                st.success("Questão removida do banco!")
+                st.success("Questão removida!")
                 time.sleep(0.5)
                 st.rerun()
 
     if len(questoes_filtradas_editor) > 30:
-        st.info("ℹ️ Mostrando as primeiras 30 questões encontradas. Use a barra de busca acima para filtrar perguntas específicas.")
+        st.info("ℹ️ Mostrando as primeiras 30 questões encontradas. Use a barra de busca acima para filtrar.")
