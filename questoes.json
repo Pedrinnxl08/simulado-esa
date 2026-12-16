@@ -1,0 +1,2281 @@
+[
+    {
+        "materia": "Matemática",
+        "nivel": "Iniciante",
+        "pergunta": "Se $\\log_2(x - 1) = 3$, qual é o valor de $x$?",
+        "alternativas": ["A) 7", "B) 8", "C) 9", "D) 10", "E) 6"],
+        "correta": "C",
+        "explicacao": "Pela definição de logaritmo: $2^3 = x - 1 \\implies 8 = x - 1 \\implies x = 9$."
+    },
+    {
+        "materia": "Matemática",
+        "nivel": "Iniciante",
+        "pergunta": "Qual é o 15º termo da Progressão Aritmética (PA) $(2, 5, 8, \\dots)$?",
+        "alternativas": ["A) 41", "B) 44", "C) 47", "D) 45", "E) 42"],
+        "correta": "B",
+        "explicacao": "Fórmula do termo geral: $a_{15} = a_1 + 14r = 2 + 14 \\cdot 3 = 2 + 42 = 44$."
+    },
+    {
+        "materia": "Matemática",
+        "nivel": "Intermediário",
+        "pergunta": "Em uma Progressão Geométrica (PG), o primeiro termo é $3$ e a razão é $2$. Qual é a soma dos 6 primeiros termos?",
+        "alternativas": ["A) 189", "B) 192", "C) 96", "D) 186", "E) 195"],
+        "correta": "A",
+        "explicacao": "$S_6 = \\frac{a_1(q^6 - 1)}{q - 1} = \\frac{3(2^6 - 1)}{2 - 1} = 3 \\cdot (64 - 1) = 3 \\cdot 63 = 189$."
+    },
+    {
+        "materia": "Matemática",
+        "nivel": "Intermediário",
+        "pergunta": "Quantos anagramas distintos podem ser formados com a palavra SOLDADO?",
+        "alternativas": ["A) 5040", "B) 2520", "C) 1260", "D) 840", "E) 720"],
+        "correta": "C",
+        "explicacao": "A palavra SOLDADO tem 7 letras, com repetição de 2 letras 'O' e 2 letras 'D': $P_7^{2,2} = \\frac{7!}{2! \\cdot 2!} = \\frac{5040}{4} = 1260$."
+    },
+    {
+        "materia": "Matemática",
+        "nivel": "Iniciante",
+        "pergunta": "Ao lançar dois dados comuns honestos simultaneamente, qual é a probabilidade de a soma dos resultados ser igual a $7$?",
+        "alternativas": ["A) 1/12", "B) 1/9", "C) 1/6", "D) 5/36", "E) 7/36"],
+        "correta": "C",
+        "explicacao": "Total de casos = $6 \\times 6 = 36$. Casos favoráveis: $(1,6), (2,5), (3,4), (4,3), (5,2), (6,1)$ (6 casos). $P = \\frac{6}{36} = \\frac{1}{6}$."
+    },
+    {
+        "materia": "Matemática",
+        "nivel": "Iniciante",
+        "pergunta": "Qual é o valor do determinante da matriz $A = \\begin{pmatrix} 3 & -2 \\\\ 5 & 4 \\end{pmatrix}$?",
+        "alternativas": ["A) 2", "B) 22", "C) -22", "D) 12", "E) 10"],
+        "correta": "B",
+        "explicacao": "$\\det(A) = (3 \\cdot 4) - (-2 \\cdot 5) = 12 - (-10) = 12 + 10 = 22$."
+    },
+    {
+        "materia": "Matemática",
+        "nivel": "Intermediário",
+        "pergunta": "As raízes da equação $x^2 - 7x + 12 = 0$ representam as medidas dos catetos de um triângulo retângulo. Qual é a medida da hipotenusa?",
+        "alternativas": ["A) 5", "B) 6", "C) 7", "D) 8", "E) 9"],
+        "correta": "A",
+        "explicacao": "As raízes de $x^2 - 7x + 12 = 0$ são $3$ e $4$. Pelo Teorema de Pitágoras: $h^2 = 3^2 + 4^2 = 25 \\implies h = 5$."
+    },
+    {
+        "materia": "Matemática",
+        "nivel": "Intermediário",
+        "pergunta": "Qual é o volume de um cilindro circular reto cuja altura mede $10\\text{ cm}$ e o raio da base mede $3\\text{ cm}$? (Use $\\pi = 3$)",
+        "alternativas": ["A) 90 cm³", "B) 180 cm³", "C) 270 cm³", "D) 300 cm³", "E) 810 cm³"],
+        "correta": "C",
+        "explicacao": "$V = \\pi \\cdot r^2 \\cdot h = 3 \\cdot 3^2 \\cdot 10 = 3 \\cdot 9 \\cdot 10 = 270\\text{ cm}^3$."
+    },
+    {
+        "materia": "Matemática",
+        "nivel": "Intermediário",
+        "pergunta": "Sendo $\\sin(x) = \\frac{3}{5}$ e $x$ um ângulo do 1º quadrante, qual é o valor de $\\cos(x)$?",
+        "alternativas": ["A) 2/5", "B) 4/5", "C) 3/4", "D) 4/3", "E) 1/5"],
+        "correta": "B",
+        "explicacao": "Pela relação fundamental: $\\sin^2(x) + \\cos^2(x) = 1 \\implies (3/5)^2 + \\cos^2(x) = 1 \\implies \\cos^2(x) = 16/25 \\implies \\cos(x) = 4/5$."
+    },
+    {
+        "materia": "Matemática",
+        "nivel": "Intermediário",
+        "pergunta": "Qual é o vértice da parábola definida pela função $f(x) = x^2 - 6x + 5$?",
+        "alternativas": ["A) (3, -4)", "B) (-3, 4)", "C) (3, 4)", "D) (6, 5)", "E) (-3, -4)"],
+        "correta": "A",
+        "explicacao": "$x_v = \\frac{-b}{2a} = \\frac{6}{2} = 3$. Substituindo na função: $y_v = 3^2 - 6(3) + 5 = 9 - 18 + 5 = -4$. Vértice $(3, -4)$."
+    },
+    {
+        "materia": "Português",
+        "nivel": "Iniciante",
+        "pergunta": "Assinale a alternativa em que todas as palavras estão acentuadas corretamente:",
+        "alternativas": [
+            "A) Café, lápis, árvore",
+            "B) Juri, táxi, fácil",
+            "C) Heroi, ideia, assembléia",
+            "D) Pólen, hífens, itens",
+            "E) Saude, baú, país"
+        ],
+        "correta": "A",
+        "explicacao": "'Café' (oxítona terminada em E), 'lápis' (paroxítona terminada em IS) e 'árvore' (proparoxítona) estão corretas."
+    },
+    {
+        "materia": "Português",
+        "nivel": "Iniciante",
+        "pergunta": "Na frase 'O pelotão marchou rapidamente pelo pátio', a palavra destacada 'rapidamente' classifica-se morfologicamente como:",
+        "alternativas": [
+            "A) Adjetivo",
+            "B) Substantivo",
+            "C) Advérbio",
+            "D) Preposição",
+            "E) Conjunção"
+        ],
+        "correta": "C",
+        "explicacao": "'Rapidamente' é um advérbio de modo, pois modifica o verbo 'marchou' indicando a maneira como a ação ocorreu."
+    },
+    {
+        "materia": "Português",
+        "nivel": "Iniciante",
+        "pergunta": "Qual alternativa apresenta uma palavra proparoxítona?",
+        "alternativas": [
+            "A) Quartel",
+            "B) Exército",
+            "C) Soldado",
+            "D) Capitão",
+            "E) Fuzil"
+        ],
+        "correta": "B",
+        "explicacao": "Em 'E-xér-ci-to', a antepenúltima sílaba ('xér') é a tônica, classificando-a como proparoxítona."
+    },
+    {
+        "materia": "Português",
+        "nivel": "Iniciante",
+        "pergunta": "Assinale a alternativa em que o uso da crase é obrigatório:",
+        "alternativas": [
+            "A) Entreguei o relatório a ele.",
+            "B) O comandante chegou a Brasília ontem.",
+            "C) Os recrutas foram a pé para o campo.",
+            "D) Dirigimo-nos à sala de instrução.",
+            "E) Começaremos a treinar amanhã."
+        ],
+        "correta": "D",
+        "explicacao": "Quem se dirige, dirige-se 'a' algum lugar (preposição 'a') + artigo definido feminino 'a' antes de 'sala' = crase ('à')."
+    },
+    {
+        "materia": "Português",
+        "nivel": "Iniciante",
+        "pergunta": "Na oração 'Choveu muito durante a noite no acampamento', o sujeito é classificado como:",
+        "alternativas": [
+            "A) Sujeito simples",
+            "B) Sujeito oculto",
+            "C) Sujeito indeterminado",
+            "D) Oração sem sujeito (sujeito inexistente)",
+            "E) Sujeito composto"
+        ],
+        "correta": "D",
+        "explicacao": "Verbos que indicam fenômenos da natureza ('chover') são impessoais e formam orações sem sujeito."
+    },
+    {
+        "materia": "Português",
+        "nivel": "Iniciante",
+        "pergunta": "Assinale a opção em que a palavra está grafada INCORRETAMENTE:",
+        "alternativas": [
+            "A) Exceção",
+            "B) Análise",
+            "C) Paralisar",
+            "D) Pesquizar",
+            "E) Privilégio"
+        ],
+        "correta": "D",
+        "explicacao": "O correto é 'pesquisar' (com S), pois deriva do substantivo 'pesquisa', que já possui S no radical."
+    },
+    {
+        "materia": "Português",
+        "nivel": "Iniciante",
+        "pergunta": "Qual é o plural correto do substantivo composto 'guarda-chuva'?",
+        "alternativas": [
+            "A) Guardas-chuvas",
+            "B) Guarda-chuvas",
+            "C) Guardas-chuva",
+            "D) Guarda-chuva",
+            "E) Guardães-chuvas"
+        ],
+        "correta": "B",
+        "explicacao": "Nos substantivos compostos formados por verbo ('guarda') + substantivo ('chuva'), apenas o segundo elemento vai para o plural: 'guarda-chuvas'."
+    },
+    {
+        "materia": "Português",
+        "nivel": "Iniciante",
+        "pergunta": "Na frase 'Ele estudou muito, portanto será aprovado no concurso', a conjunção 'portanto' expressa ideia de:",
+        "alternativas": [
+            "A) Oposição",
+            "B) Explicação",
+            "C) Conclusão",
+            "D) Alternância",
+            "E) Adição"
+        ],
+        "correta": "C",
+        "explicacao": "'Portanto' é uma conjunção coordenativa conclusiva (equivalente a 'logo', 'por conseguinte')."
+    },
+    {
+        "materia": "Português",
+        "nivel": "Iniciante",
+        "pergunta": "Assinale a alternativa em que o verbo está conjugado no Pretérito Perfeito do Indicativo:",
+        "alternativas": [
+            "A) Nós estudávamos todos os dias.",
+            "B) Eles cumpriram a missão com êxito.",
+            "C) O sargento dará as ordens amanhã.",
+            "D) Eu faria o exercício se pudesse.",
+            "E) Tu cantas muito bem."
+        ],
+        "correta": "B",
+        "explicacao": "'Cumpriram' indica uma ação totalmente concluída no passado (Pretérito Perfeito)."
+    },
+    {
+        "materia": "Português",
+        "nivel": "Iniciante",
+        "pergunta": "Identifique a figura de linguagem presente na frase: 'Aquele soldado é forte como um touro.'",
+        "alternativas": [
+            "A) Metáfora",
+            "B) Comparação",
+            "C) Hipérbole",
+            "D) Ironia",
+            "E) Antítese"
+        ],
+        "correta": "B",
+        "explicacao": "Há comparação explícita entre dois elementos usando o conectivo comparativo 'como'."
+    },
+    {
+        "materia": "História do Brasil",
+        "nivel": "Iniciante",
+        "pergunta": "Em que ano a esquadra de Pedro Álvares Cabral chegou ao Brasil?",
+        "alternativas": ["A) 1492", "B) 1494", "C) 1500", "D) 1530", "E) 1549"],
+        "correta": "C",
+        "explicacao": "Cabral chegou ao litoral da Bahia em 22 de abril de 1500."
+    },
+    {
+        "materia": "História do Brasil",
+        "nivel": "Iniciante",
+        "pergunta": "Qual tratado dividiu as terras da América entre Portugal e Espanha em 1494?",
+        "alternativas": ["A) Madri", "B) Tordesilhas", "C) Utrecht", "D) Petrópolis", "E) Methuen"],
+        "correta": "B",
+        "explicacao": "O Tratado de Tordesilhas estabeleceu o meridiano a 370 léguas a oeste de Cabo Verde."
+    },
+    {
+        "materia": "História do Brasil",
+        "nivel": "Iniciante",
+        "pergunta": "Qual foi a primeira atividade econômica explorada pelos portugueses no Brasil?",
+        "alternativas": ["A) Cana-de-açúcar", "B) Mineração", "C) Extração do pau-brasil", "D) Cafeicultura", "E) Pecuária"],
+        "correta": "C",
+        "explicacao": "No período Pré-Colonial (1500-1530), explorou-se o pau-brasil via escambo."
+    },
+    {
+        "materia": "História do Brasil",
+        "nivel": "Iniciante",
+        "pergunta": "Quem comandou a primeira expedição colonizadora ao Brasil em 1530?",
+        "alternativas": ["A) Tomé de Sousa", "B) Duarte da Costa", "C) Mem de Sá", "D) Martim Afonso de Sousa", "E) Pedro Álvares Cabral"],
+        "correta": "D",
+        "explicacao": "Martim Afonso de Sousa fundou São Vicente (SP) em 1532."
+    },
+    {
+        "materia": "História do Brasil",
+        "nivel": "Iniciante",
+        "pergunta": "Qual sistema administrativo dividiu o Brasil em 15 faixas de terra em 1534?",
+        "alternativas": ["A) Governo-Geral", "B) Capitanias Hereditárias", "C) Vice-Reinado", "D) Estado Novo", "E) Províncias"],
+        "correta": "B",
+        "explicacao": "As Capitanias Hereditárias foram doadas aos capitães donatários."
+    },
+    {
+        "materia": "História do Brasil",
+        "nivel": "Iniciante",
+        "pergunta": "Quem foi o primeiro Governador-Geral do Brasil (1549)?",
+        "alternativas": ["A) Mem de Sá", "B) Duarte da Costa", "C) Tomé de Sousa", "D) Maurício de Nassau", "E) Marquês de Pombal"],
+        "correta": "C",
+        "explicacao": "Tomé de Sousa fundou Salvador, a primeira capital do Brasil."
+    },
+    {
+        "materia": "História do Brasil",
+        "nivel": "Iniciante",
+        "pergunta": "Quem é o Patrono do Exército Brasileiro?",
+        "alternativas": ["A) Marechal Deodoro", "B) Duque de Caxias", "C) Marechal Osório", "D) Barão do Rio Branco", "E) Tiradentes"],
+        "correta": "B",
+        "explicacao": "Luís Alves de Lima e Silva, o Duque de Caxias."
+    },
+    {
+        "materia": "História do Brasil",
+        "nivel": "Iniciante",
+        "pergunta": "Qual lei aboliu definitivamente a escravidão no Brasil em 13 de maio de 1888?",
+        "alternativas": ["A) Lei Eusébio de Queirós", "B) Lei do Ventre Livre", "C) Lei dos Sexagenários", "D) Lei Áurea", "E) Lei de Terras"],
+        "correta": "D",
+        "explicacao": "Assinada pela Princesa Isabel em 1888."
+    },
+    {
+        "materia": "História do Brasil",
+        "nivel": "Iniciante",
+        "pergunta": "Quem proclamou a República do Brasil em 15 de novembro de 1889?",
+        "alternativas": ["A) Floriano Peixoto", "B) Marechal Deodoro da Fonseca", "C) Prudente de Morais", "D) Getúlio Vargas", "E) Rui Barbosa"],
+        "correta": "B",
+        "explicacao": "Deodoro da Fonseca tornou-se o primeiro presidente do Brasil."
+    },
+    {
+        "materia": "História do Brasil",
+        "nivel": "Iniciante",
+        "pergunta": "Em que ano foi promulgada a atual Constituição Cidadã do Brasil?",
+        "alternativas": ["A) 1967", "B) 1985", "C) 1988", "D) 1992", "E) 1994"],
+        "correta": "C",
+        "explicacao": "Promulgada em 5 de outubro de 1988."
+    },
+    {
+        "materia": "Geografia do Brasil",
+        "nivel": "Iniciante",
+        "pergunta": "Quantas regiões geográficas oficiais possui o Brasil segundo o IBGE?",
+        "alternativas": ["A) 3", "B) 4", "C) 5", "D) 6", "E) 7"],
+        "correta": "C",
+        "explicacao": "Norte, Nordeste, Centro-Oeste, Sudeste e Sul."
+    },
+    {
+        "materia": "Geografia do Brasil",
+        "nivel": "Iniciante",
+        "pergunta": "Qual é o maior estado brasileiro em área territorial?",
+        "alternativas": ["A) Pará", "B) Mato Grosso", "C) Amazonas", "D) Minas Gerais", "E) Bahia"],
+        "correta": "C",
+        "explicacao": "O Amazonas possui mais de 1,5 milhão de km²."
+    },
+    {
+        "materia": "Geografia do Brasil",
+        "nivel": "Iniciante",
+        "pergunta": "Quais são os dois países da América do Sul que NÃO fazem fronteira com o Brasil?",
+        "alternativas": ["A) Chile e Equador", "B) Peru e Colômbia", "C) Bolívia e Paraguai", "D) Uruguai e Argentina", "E) Venezuela e Guiana"],
+        "correta": "A",
+        "explicacao": "Apenas Chile e Equador não fazem limite territorial com o Brasil."
+    },
+    {
+        "materia": "Geografia do Brasil",
+        "nivel": "Iniciante",
+        "pergunta": "Qual é o clima predominante na Região Norte do Brasil?",
+        "alternativas": ["A) Semiárido", "B) Subtropical", "C) Equatorial", "D) Tropical de Altitude", "E) Mediterrâneo"],
+        "correta": "C",
+        "explicacao": "Quente e úmido o ano inteiro, influenciado pela Floresta Amazônica."
+    },
+    {
+        "materia": "Geografia do Brasil",
+        "nivel": "Iniciante",
+        "pergunta": "Qual rio brasileiro é conhecido como 'Rio da Integração Nacional' por ligar o Sudeste ao Nordeste?",
+        "alternativas": ["A) Rio Tietê", "B) Rio São Francisco", "C) Rio Negro", "D) Rio Madeira", "E) Rio Uruguai"],
+        "correta": "B",
+        "explicacao": "Nasce na Serra da Canastra (MG) e atravessa o semiárido nordestino."
+    },
+    {
+        "materia": "Geografia do Brasil",
+        "nivel": "Iniciante",
+        "pergunta": "Qual bioma é exclusivamente brasileiro e adaptado ao clima semiárido?",
+        "alternativas": ["A) Amazônia", "B) Cerrado", "C) Caatinga", "D) Pantanal", "E) Pampa"],
+        "correta": "C",
+        "explicacao": "A Caatinga apresenta vegetação xerófita (cactos, arbustos espinhosos)."
+    },
+    {
+        "materia": "Geografia do Brasil",
+        "nivel": "Iniciante",
+        "pergunta": "Qual é o ponto mais alto do relevo brasileiro?",
+        "alternativas": ["A) Pico da Bandeira", "B) Pico das Agulhas Negras", "C) Pico da Neblina", "D) Pedra da Mina", "E) Monte Roraima"],
+        "correta": "C",
+        "explicacao": "O Pico da Neblina (2.995 m) fica no Amazonas, na Serra do Imeri."
+    },
+    {
+        "materia": "Geografia do Brasil",
+        "nivel": "Iniciante",
+        "pergunta": "Qual é a principal fonte de geração de energia elétrica no Brasil?",
+        "alternativas": ["A) Termelétrica a carvão", "B) Nuclear", "C) Hidrelétrica", "D) Solar", "E) Geotérmica"],
+        "correta": "C",
+        "explicacao": "O Brasil possui grande potencial hidráulico devido aos rios de planalto."
+    },
+    {
+        "materia": "Geografia do Brasil",
+        "nivel": "Iniciante",
+        "pergunta": "Qual é a capital do estado de Roraima?",
+        "alternativas": ["A) Macapá", "B) Boa Vista", "C) Porto Velho", "D) Palmas", "E) Belém"],
+        "correta": "B",
+        "explicacao": "Boa Vista é a única capital brasileira totalmente no hemisfério norte."
+    },
+    {
+        "materia": "Geografia do Brasil",
+        "nivel": "Iniciante",
+        "pergunta": "Qual é a maior ilha fluviomarinha do mundo, localizada no Pará?",
+        "alternativas": ["A) Ilha de Fernando de Noronha", "B) Ilha de Marajó", "C) Ilha Grande", "D) Ilhabela", "E) Ilha do Bananal"],
+        "correta": "B",
+        "explicacao": "A Ilha de Marajó fica na foz do Rio Amazonas."
+    },
+    {
+        "materia": "Inglês",
+        "nivel": "Iniciante",
+        "pergunta": "Complete with the correct form of verb 'to be': 'The soldiers _____ ready for the mission.'",
+        "alternativas": ["A) is", "B) am", "C) are", "D) be", "E) was"],
+        "correta": "C",
+        "explicacao": "'The soldiers' = They (plural), so we use 'are'."
+    },
+    {
+        "materia": "Inglês",
+        "nivel": "Iniciante",
+        "pergunta": "Choose the correct article: 'He is _____ honest soldier.'",
+        "alternativas": ["A) a", "B) an", "C) the", "D) two", "E) some"],
+        "correta": "B",
+        "explicacao": "The 'h' in 'honest' is silent, so it starts with a vowel sound -> 'an'."
+    },
+    {
+        "materia": "Inglês",
+        "nivel": "Iniciante",
+        "pergunta": "Complete the Simple Present sentence: 'She _____ English every day.'",
+        "alternativas": ["A) study", "B) studies", "C) studying", "D) studied", "E) to study"],
+        "correta": "B",
+        "explicacao": "Third person singular (She) + verb ending in consonant + y -> 'studies'."
+    },
+    {
+        "materia": "Inglês",
+        "nivel": "Iniciante",
+        "pergunta": "What is the plural of 'child'?",
+        "alternativas": ["A) Childs", "B) Childes", "C) Children", "D) Childrens", "E) Child"],
+        "correta": "C",
+        "explicacao": "Irregular plural: child -> children."
+    },
+    {
+        "materia": "Inglês",
+        "nivel": "Iniciante",
+        "pergunta": "Choose the correct preposition of time: 'The exam is _____ Monday.'",
+        "alternativas": ["A) in", "B) at", "C) on", "D) to", "E) of"],
+        "correta": "C",
+        "explicacao": "Before days of the week, we always use 'on'."
+    },
+    {
+        "materia": "Inglês",
+        "nivel": "Iniciante",
+        "pergunta": "What is the Simple Past of the verb 'to go'?",
+        "alternativas": ["A) Goed", "B) Gone", "C) Going", "D) Went", "E) Goes"],
+        "correta": "D",
+        "explicacao": "Irregular verb: go -> went -> gone."
+    },
+    {
+        "materia": "Inglês",
+        "nivel": "Iniciante",
+        "pergunta": "Complete with 'much' or 'many': 'How _____ water do you drink?'",
+        "alternativas": ["A) many", "B) much", "C) few", "D) several", "E) a"],
+        "correta": "B",
+        "explicacao": "'Water' is an uncountable noun, so we use 'How much'."
+    },
+    {
+        "materia": "Inglês",
+        "nivel": "Iniciante",
+        "pergunta": "What does the false cognate 'Push' on a door mean?",
+        "alternativas": ["A) Puxar", "B) Empurrar", "C) Bater", "D) Trancar", "E) Abrir"],
+        "correta": "B",
+        "explicacao": "'Push' means empurrar ('Pull' means puxar)."
+    },
+    {
+        "materia": "Inglês",
+        "nivel": "Iniciante",
+        "pergunta": "What does the false cognate 'Library' mean?",
+        "alternativas": ["A) Livraria", "B) Biblioteca", "C) Liberdade", "D) Livro", "E) Caderno"],
+        "correta": "B",
+        "explicacao": "'Library' means biblioteca ('Bookstore' means livraria)."
+    },
+    {
+        "materia": "Inglês",
+        "nivel": "Iniciante",
+        "pergunta": "Choose the correct comparative: 'Brazil is _____ than Portugal.'",
+        "alternativas": ["A) big", "B) bigger", "C) biggest", "D) more big", "E) the biggest"],
+        "correta": "B",
+        "explicacao": "Short adjective 'big' doubles the 'g' and adds '-er': 'bigger'."
+    },
+
+    {
+        "materia": "Matemática",
+        "nivel": "Iniciante",
+        "pergunta": "Qual é o valor de $x$ na equação $5x - 15 = 20$?",
+        "alternativas": ["A) 5", "B) 6", "C) 7", "D) 8", "E) 9"],
+        "correta": "C",
+        "explicacao": "Somando $15$ aos dois lados: $5x = 20 + 15 \\implies 5x = 35 \\implies x = \\frac{35}{5} = 7$."
+    },
+    {
+        "materia": "Matemática",
+        "nivel": "Iniciante",
+        "pergunta": "Um quadrado possui lado medindo $9\\text{ cm}$. Qual é o valor da sua área?",
+        "alternativas": ["A) 18 cm²", "B) 36 cm²", "C) 72 cm²", "D) 81 cm²", "E) 90 cm²"],
+        "correta": "D",
+        "explicacao": "A área do quadrado é dada por $A = L^2 = 9^2 = 81\\text{ cm}^2$."
+    },
+    {
+        "materia": "Matemática",
+        "nivel": "Iniciante",
+        "pergunta": "Qual é o 10º termo da Progressão Aritmética $(3, 7, 11, \\dots)$?",
+        "alternativas": ["A) 35", "B) 39", "C) 43", "D) 37", "E) 41"],
+        "correta": "B",
+        "explicacao": "Temos $a_1 = 3$ e $r = 4$. Pela fórmula: $a_{10} = 3 + 9 \\cdot 4 = 3 + 36 = 39$."
+    },
+    {
+        "materia": "Matemática",
+        "nivel": "Iniciante",
+        "pergunta": "Calcule o valor da expressão $2^4 + 3^2 - 5^0$.",
+        "alternativas": ["A) 24", "B) 25", "C) 20", "D) 14", "E) 26"],
+        "correta": "A",
+        "explicacao": "$2^4 = 16$, $3^2 = 9$ e $5^0 = 1$. Logo: $16 + 9 - 1 = 24$."
+    },
+    {
+        "materia": "Matemática",
+        "nivel": "Iniciante",
+        "pergunta": "Em uma sala com 40 recrutas, 30% foram dispensados mais cedo. Quantos recrutas foram dispensados?",
+        "alternativas": ["A) 10", "B) 12", "C) 14", "D) 15", "E) 28"],
+        "correta": "B",
+        "explicacao": "$30\\%$ de $40 = 0,30 \\times 40 = 12$ recrutas."
+    },
+    {
+        "materia": "Matemática",
+        "nivel": "Iniciante",
+        "pergunta": "Qual é o valor de $\\log_2(32)$?",
+        "alternativas": ["A) 4", "B) 5", "C) 6", "D) 8", "E) 16"],
+        "correta": "B",
+        "explicacao": "Como $2^5 = 32$, pela definição de logaritmo temos $\\log_2(32) = 5$."
+    },
+    {
+        "materia": "Matemática",
+        "nivel": "Iniciante",
+        "pergunta": "Um triângulo possui dois ângulos internos medindo $50^\\circ$ e $75^\\circ$. Qual é a medida do terceiro ângulo?",
+        "alternativas": ["A) 45°", "B) 50°", "C) 55°", "D) 60°", "E) 65°"],
+        "correta": "C",
+        "explicacao": "A soma dos ângulos internos de um triângulo é $180^\\circ$: $180^\\circ - (50^\\circ + 75^\\circ) = 180^\\circ - 125^\\circ = 55^\\circ$."
+    },
+    {
+        "materia": "Matemática",
+        "nivel": "Iniciante",
+        "pergunta": "Qual é o perímetro de um retângulo que mede $12\\text{ m}$ de comprimento por $5\\text{ m}$ de largura?",
+        "alternativas": ["A) 17 m", "B) 34 m", "C) 60 m", "D) 24 m", "E) 30 m"],
+        "correta": "B",
+        "explicacao": "O perímetro é a soma de todos os lados: $P = 2 \\cdot (12 + 5) = 2 \\cdot 17 = 34\\text{ m}$."
+    },
+    {
+        "materia": "Matemática",
+        "nivel": "Iniciante",
+        "pergunta": "Se $f(x) = 4x - 3$, qual é o valor de $f(5)$?",
+        "alternativas": ["A) 15", "B) 17", "C) 20", "D) 23", "E) 12"],
+        "correta": "B",
+        "explicacao": "Substituindo $x = 5$: $f(5) = 4(5) - 3 = 20 - 3 = 17$."
+    },
+    {
+        "materia": "Matemática",
+        "nivel": "Iniciante",
+        "pergunta": "Qual é a média aritmética simples das notas $6,0$, $7,5$ e $9,0$?",
+        "alternativas": ["A) 7,0", "B) 7,5", "C) 8,0", "D) 8,5", "E) 6,5"],
+        "correta": "B",
+        "explicacao": "$M = \\frac{6,0 + 7,5 + 9,0}{3} = \\frac{22,5}{3} = 7,5$."
+    },
+    {
+        "materia": "Português",
+        "nivel": "Iniciante",
+        "pergunta": "Assinale a alternativa em que todas as palavras são paroxítonas:",
+        "alternativas": [
+            "A) Caderno, mesa, janela",
+            "B) Café, cipó, sofá",
+            "C) Médico, lâmpada, árvore",
+            "D) Quartel, papel, fuzil",
+            "E) Jacaré, abacaxi, urubu"
+        ],
+        "correta": "A",
+        "explicacao": "Em 'ca-der-no', 'me-sa' e 'ja-ne-la', a penúltima sílaba é a tônica, o que as classifica como paroxítonas."
+    },
+    {
+        "materia": "Português",
+        "nivel": "Iniciante",
+        "pergunta": "Na frase 'Os soldados cansados descansaram após a marcha', a palavra 'cansados' classifica-se como:",
+        "alternativas": [
+            "A) Substantivo",
+            "B) Advérbio",
+            "C) Adjetivo",
+            "D) Verbo",
+            "E) Conjunção"
+        ],
+        "correta": "C",
+        "explicacao": "'Cansados' caracteriza o substantivo 'soldados', exercendo a função morfológica de adjetivo."
+    },
+    {
+        "materia": "Português",
+        "nivel": "Iniciante",
+        "pergunta": "Qual alternativa apresenta o coletivo correto de 'peixes'?",
+        "alternativas": [
+            "A) Enxame",
+            "B) Cardume",
+            "C) Manada",
+            "D) Rebanho",
+            "E) Matilha"
+        ],
+        "correta": "B",
+        "explicacao": "'Cardume' é o substantivo coletivo de peixes."
+    },
+    {
+        "materia": "Português",
+        "nivel": "Iniciante",
+        "pergunta": "Assinale a frase em que o uso do acento grave (crase) está CORRETO:",
+        "alternativas": [
+            "A) Entreguei o documento à ele.",
+            "B) Começamos à correr no pátio.",
+            "C) Fomos à biblioteca estudar.",
+            "D) O pelotão marchou à cavalo.",
+            "E) Chegamos à Curitiba ontem."
+        ],
+        "correta": "C",
+        "explicacao": "Quem vai, vai 'a' algum lugar (preposição 'a') + artigo feminino 'a' antes de 'biblioteca' = 'à'."
+    },
+    {
+        "materia": "Português",
+        "nivel": "Iniciante",
+        "pergunta": "Na oração 'Nevou muito no sul do país', o sujeito classifica-se como:",
+        "alternativas": [
+            "A) Simples",
+            "B) Oculto",
+            "C) Indeterminado",
+            "D) Inexistente (oração sem sujeito)",
+            "E) Composto"
+        ],
+        "correta": "D",
+        "explicacao": "Verbos que exprimem fenômenos meteorológicos ('nevar') são impessoais e não possuem sujeito."
+    },
+    {
+        "materia": "Português",
+        "nivel": "Iniciante",
+        "pergunta": "Qual palavra abaixo possui um ditongo?",
+        "alternativas": [
+            "A) Saúde",
+            "B) Caixa",
+            "C) Saída",
+            "D) Rainha",
+            "E) País"
+        ],
+        "correta": "B",
+        "explicacao": "Em 'Cai-xa', as vogais 'a' e 'i' permanecem na mesma sílaba, formando um ditongo decrescente."
+    },
+    {
+        "materia": "Português",
+        "nivel": "Iniciante",
+        "pergunta": "Assinale a alternativa em que há erro de grafia:",
+        "alternativas": [
+            "A) Jeito",
+            "B) Viagem (substantivo)",
+            "C) Enxergar",
+            "D) Chícara",
+            "E) Mexer"
+        ],
+        "correta": "D",
+        "explicacao": "O correto é 'xícara' (com X), e não com CH."
+    },
+    {
+        "materia": "Português",
+        "nivel": "Iniciante",
+        "pergunta": "Na frase 'Não fui ao treino, porque estava com febre', a conjunção 'porque' expressa ideia de:",
+        "alternativas": [
+            "A) Oposição",
+            "B) Explicação / Causa",
+            "C) Conclusão",
+            "D) Alternância",
+            "E) Tempo"
+        ],
+        "correta": "B",
+        "explicacao": "'Porque' introduz a justificativa/motivo da oração anterior."
+    },
+    {
+        "materia": "Português",
+        "nivel": "Iniciante",
+        "pergunta": "Qual é o feminino de 'bode'?",
+        "alternativas": [
+            "A) Ovelha",
+            "B) Cabra",
+            "C) Égua",
+            "D) Vaca",
+            "E) Porca"
+        ],
+        "correta": "B",
+        "explicacao": "O feminino de 'bode' é 'cabra'. ('Ovelha' é o feminino de 'carneiro')."
+    },
+    {
+        "materia": "Português",
+        "nivel": "Iniciante",
+        "pergunta": "Em 'O sargento deu a ordem', o termo 'a ordem' exerce a função de:",
+        "alternativas": [
+            "A) Sujeito",
+            "B) Objeto direto",
+            "C) Objeto indireto",
+            "D) Vocativo",
+            "E) Adjunto adverbial"
+        ],
+        "correta": "B",
+        "explicacao": "Quem dá, dá algo ('a ordem'). Como não há preposição obrigatória, trata-se de objeto direto."
+    },
+    {
+        "materia": "História do Brasil",
+        "nivel": "Iniciante",
+        "pergunta": "Qual foi o primeiro nome dado pelos portugueses às terras brasileiras em 1500?",
+        "alternativas": [
+            "A) Ilha de Vera Cruz",
+            "B) Terra de Santa Cruz",
+            "C) Província de São Vicente",
+            "D) Reino do Brasil",
+            "E) Império Português"
+        ],
+        "correta": "A",
+        "explicacao": "Inicialmente Cabral chamou a terra de 'Ilha de Vera Cruz', depois 'Terra de Santa Cruz' e, por fim, 'Brasil'."
+    },
+    {
+        "materia": "História do Brasil",
+        "nivel": "Iniciante",
+        "pergunta": "Qual foi a primeira capital do Brasil, fundada em 1549 por Tomé de Sousa?",
+        "alternativas": [
+            "A) Rio de Janeiro",
+            "B) São Vicente",
+            "C) Salvador",
+            "D) Recife",
+            "E) Olinda"
+        ],
+        "correta": "C",
+        "explicacao": "Salvador (na Bahia) foi a primeira sede do Governo-Geral do Brasil."
+    },
+    {
+        "materia": "História do Brasil",
+        "nivel": "Iniciante",
+        "pergunta": "Como era chamada a troca de mercadorias (como espelhos e ferramentas) por trabalho indígena na extração do pau-brasil?",
+        "alternativas": [
+            "A) Mita",
+            "B) Encomienda",
+            "C) Escambo",
+            "D) Sesmaria",
+            "E) Plantation"
+        ],
+        "correta": "C",
+        "explicacao": "O escambo era a troca direta de produtos sem o uso de moeda."
+    },
+    {
+        "materia": "História do Brasil",
+        "nivel": "Iniciante",
+        "pergunta": "Quem comandou o governo holandês em Pernambuco entre 1637 e 1644, promovendo grande desenvolvimento urbano?",
+        "alternativas": [
+            "A) Maurício de Nassau",
+            "B) Duarte Coelho",
+            "C) Mem de Sá",
+            "D) Marquês de Pombal",
+            "E) Conde d'Eu"
+        ],
+        "correta": "A",
+        "explicacao": "O conde João Maurício de Nassau administrou o Brasil Holandês em Recife."
+    },
+    {
+        "materia": "História do Brasil",
+        "nivel": "Iniciante",
+        "pergunta": "Qual foi o primeiro ato de D. João VI ao chegar ao Brasil em 1808?",
+        "alternativas": [
+            "A) Proclamar a Independência",
+            "B) Abolir a escravidão",
+            "C) Decretar a Abertura dos Portos às Nações Amigas",
+            "D) Criar a Petrobras",
+            "E) Outorgar a Constituição"
+        ],
+        "correta": "C",
+        "explicacao": "Em janeiro de 1808, D. João VI encerrou o pacto colonial abrindo os portos brasileiros."
+    },
+    {
+        "materia": "História do Brasil",
+        "nivel": "Iniciante",
+        "pergunta": "Qual lei brasileira proibiu o tráfico negreiro intercontinental em 1850?",
+        "alternativas": [
+            "A) Lei Áurea",
+            "B) Lei Eusébio de Queirós",
+            "C) Lei do Ventre Livre",
+            "D) Lei dos Sexagenários",
+            "E) Lei Feijó"
+        ],
+        "correta": "B",
+        "explicacao": "A Lei Eusébio de Queirós (1850) extinguiu efetivamente o tráfico de escravizados da África para o Brasil."
+    },
+    {
+        "materia": "História do Brasil",
+        "nivel": "Iniciante",
+        "pergunta": "Em que ano ocorreu a Batalha de Tuiuti, uma das maiores batalhas campais da América do Sul durante a Guerra do Paraguai?",
+        "alternativas": [
+            "A) 1822",
+            "B) 1866",
+            "C) 1889",
+            "D) 1914",
+            "E) 1945"
+        ],
+        "correta": "B",
+        "explicacao": "Ocorreu em 24 de maio de 1866, data em que se comemora o Dia da Infantaria."
+    },
+    {
+        "materia": "História do Brasil",
+        "nivel": "Iniciante",
+        "pergunta": "Como ficou conhecido o período inicial da República no Brasil (1889-1894), governado pelos marechais Deodoro e Floriano?",
+        "alternativas": [
+            "A) República da Espada",
+            "B) Estado Novo",
+            "C) República Nova",
+            "D) Segundo Reinado",
+            "E) Período Regencial"
+        ],
+        "correta": "A",
+        "explicacao": "Recebeu o nome de República da Espada por ter sido presidida por dois militares do Exército."
+    },
+    {
+        "materia": "História do Brasil",
+        "nivel": "Iniciante",
+        "pergunta": "Qual documento criado por Getúlio Vargas em 1943 reuniu as leis trabalhistas no Brasil?",
+        "alternativas": [
+            "A) AI-5",
+            "B) CLT (Consolidação das Leis do Trabalho)",
+            "C) Plano Real",
+            "D) Estatuto da Terra",
+            "E) Constituição de 1891"
+        ],
+        "correta": "B",
+        "explicacao": "A CLT foi sancionada em 1º de maio de 1943 durante o Estado Novo."
+    },
+    {
+        "materia": "História do Brasil",
+        "nivel": "Iniciante",
+        "pergunta": "Qual cidade foi construída no interior do Brasil e inaugurada em 1960 para ser a nova capital federal?",
+        "alternativas": [
+            "A) Goiânia",
+            "B) Belo Horizonte",
+            "C) Brasília",
+            "D) Palmas",
+            "E) Campo Grande"
+        ],
+        "correta": "C",
+        "explicacao": "Brasília foi inaugurada em 21 de abril de 1960 no governo de Juscelino Kubitschek."
+    },
+    {
+        "materia": "Geografia do Brasil",
+        "nivel": "Iniciante",
+        "pergunta": "Qual é a capital do estado do Pará?",
+        "alternativas": [
+            "A) Manaus",
+            "B) Belém",
+            "C) Macapá",
+            "D) São Luís",
+            "E) Palmas"
+        ],
+        "correta": "B",
+        "explicacao": "Belém é a capital do Pará, localizada na Região Norte."
+    },
+    {
+        "materia": "Geografia do Brasil",
+        "nivel": "Iniciante",
+        "pergunta": "Qual região brasileira possui apenas três estados (Paraná, Santa Catarina e Rio Grande do Sul)?",
+        "alternativas": [
+            "A) Norte",
+            "B) Nordeste",
+            "C) Centro-Oeste",
+            "D) Sudeste",
+            "E) Sul"
+        ],
+        "correta": "E",
+        "explicacao": "A Região Sul é a menor em área e é composta por PR, SC e RS."
+    },
+    {
+        "materia": "Geografia do Brasil",
+        "nivel": "Iniciante",
+        "pergunta": "Qual é o nome da maior floresta tropical do mundo, localizada majoritariamente no norte do Brasil?",
+        "alternativas": [
+            "A) Mata Atlântica",
+            "B) Floresta Amazônica",
+            "C) Mata de Araucárias",
+            "D) Caatinga",
+            "E) Pantanal"
+        ],
+        "correta": "B",
+        "explicacao": "A Floresta Amazônica é equatorial, latifoliada e perene."
+    },
+    {
+        "materia": "Geografia do Brasil",
+        "nivel": "Iniciante",
+        "pergunta": "Qual é o único estado brasileiro da Região Centro-Oeste que faz fronteira com a Bolívia e o Paraguai e tem como capital Campo Grande?",
+        "alternativas": [
+            "A) Goiás",
+            "B) Mato Grosso",
+            "C) Mato Grosso do Sul",
+            "D) Tocantins",
+            "E) Rondônia"
+        ],
+        "correta": "C",
+        "explicacao": "Mato Grosso do Sul tem como capital Campo Grande e faz fronteira com Bolívia e Paraguai."
+    },
+    {
+        "materia": "Geografia do Brasil",
+        "nivel": "Iniciante",
+        "pergunta": "Como se chama o movimento de rotação da Terra em torno do seu próprio eixo?",
+        "alternativas": [
+            "A) Translação",
+            "B) Rotação",
+            "C) Precessão",
+            "D) Nutação",
+            "E) Inclinação"
+        ],
+        "correta": "B",
+        "explicacao": "A rotação dura aproximadamente 24 horas e é responsável pela sucessão dos dias e das noites."
+    },
+    {
+        "materia": "Geografia do Brasil",
+        "nivel": "Iniciante",
+        "pergunta": "Qual movimento da Terra em torno do Sol dura cerca de 365 dias e determina as estações do ano?",
+        "alternativas": [
+            "A) Rotação",
+            "B) Translação",
+            "C) Erosão",
+            "D) Subducção",
+            "E) Convecção"
+        ],
+        "correta": "B",
+        "explicacao": "A translação combinada com a inclinação do eixo terrestre gera as estações do ano."
+    },
+    {
+        "materia": "Geografia do Brasil",
+        "nivel": "Iniciante",
+        "pergunta": "Qual é o nome do encontro das águas escuras do Rio Negro com as águas barrentas do Rio Solimões?",
+        "alternativas": [
+            "A) Forma o Rio São Francisco",
+            "B) Forma o Rio Amazonas",
+            "C) Forma o Rio Paraná",
+            "D) Forma o Rio Tocantins",
+            "E) Forma o Rio Paraguai"
+        ],
+        "correta": "B",
+        "explicacao": "Próximo a Manaus (AM), os rios Negro e Solimões se unem formando o Rio Amazonas."
+    },
+    {
+        "materia": "Geografia do Brasil",
+        "nivel": "Iniciante",
+        "pergunta": "Qual estado brasileiro é o maior produtor de minério de ferro do país (região do Quadrilátero Ferrífero)?",
+        "alternativas": [
+            "A) Bahia",
+            "B) Minas Gerais",
+            "C) São Paulo",
+            "D) Rio de Janeiro",
+            "E) Ceará"
+        ],
+        "correta": "B",
+        "explicacao": "Minas Gerais abriga o Quadrilátero Ferrífero, principal área de extração de ferro do Sudeste."
+    },
+    {
+        "materia": "Geografia do Brasil",
+        "nivel": "Iniciante",
+        "pergunta": "O que é uma 'bacia hidrográfica'?",
+        "alternativas": [
+            "A) Um lago artificial construído para turismo",
+            "B) Uma área drenada por um rio principal e seus afluentes",
+            "C) Uma região desértica sem rios",
+            "D) O fundo do oceano Atlântico",
+            "E) Uma cadeia de montanhas nevadas"
+        ],
+        "correta": "B",
+        "explicacao": "É o conjunto de terras delimitadas por divisores de água que escoam para um rio principal."
+    },
+    {
+        "materia": "Geografia do Brasil",
+        "nivel": "Iniciante",
+        "pergunta": "Qual é a capital do estado de Santa Catarina?",
+        "alternativas": [
+            "A) Curitiba",
+            "B) Porto Alegre",
+            "C) Florianópolis",
+            "D) Joinville",
+            "E) Blumenau"
+        ],
+        "correta": "C",
+        "explicacao": "Florianópolis é a capital de Santa Catarina."
+    },
+    {
+        "materia": "Inglês",
+        "nivel": "Iniciante",
+        "pergunta": "Choose the correct form of verb 'to be': 'I _____ a candidate for the ESA exam.'",
+        "alternativas": ["A) is", "B) are", "C) am", "D) be", "E) were"],
+        "correta": "C",
+        "explicacao": "With the pronoun 'I' in the Present Simple, we always use 'am'."
+    },
+    {
+        "materia": "Inglês",
+        "nivel": "Iniciante",
+        "pergunta": "What is the plural of 'woman'?",
+        "alternativas": ["A) Womans", "B) Women", "C) Womens", "D) Womanes", "E) Woman"],
+        "correta": "B",
+        "explicacao": "Irregular plural: woman -> women."
+    },
+    {
+        "materia": "Inglês",
+        "nivel": "Iniciante",
+        "pergunta": "Complete the sentence: 'He _____ breakfast at 6 o'clock every morning.'",
+        "alternativas": ["A) have", "B) has", "C) having", "D) to have", "E) hads"],
+        "correta": "B",
+        "explicacao": "Third person singular ('He') in Simple Present uses 'has'."
+    },
+    {
+        "materia": "Inglês",
+        "nivel": "Iniciante",
+        "pergunta": "What is the translation of 'Book'?",
+        "alternativas": ["A) Caderno", "B) Caneta", "C) Livro", "D) Mesa", "E) Mochila"],
+        "correta": "C",
+        "explicacao": "'Book' means livro."
+    },
+    {
+        "materia": "Inglês",
+        "nivel": "Iniciante",
+        "pergunta": "Choose the opposite of 'hot':",
+        "alternativas": ["A) Warm", "B) Cold", "C) Dry", "D) Wet", "E) Dark"],
+        "correta": "B",
+        "explicacao": "'Hot' means quente; its opposite is 'cold' (frio)."
+    },
+    {
+        "materia": "Inglês",
+        "nivel": "Iniciante",
+        "pergunta": "Complete with the correct possessive adjective: 'She is cleaning _____ rifle.'",
+        "alternativas": ["A) his", "B) her", "C) my", "D) our", "E) their"],
+        "correta": "B",
+        "explicacao": "The possessive adjective for 'She' is 'her'."
+    },
+    {
+        "materia": "Inglês",
+        "nivel": "Iniciante",
+        "pergunta": "What is the Simple Past of the verb 'to drink'?",
+        "alternativas": ["A) Drinked", "B) Drunk", "C) Drank", "D) Drinks", "E) Drinking"],
+        "correta": "C",
+        "explicacao": "Irregular verb: drink -> drank -> drunk."
+    },
+    {
+        "materia": "Inglês",
+        "nivel": "Iniciante",
+        "pergunta": "Choose the correct question word: '_____ is your name?'",
+        "alternativas": ["A) Where", "B) When", "C) What", "D) Who", "E) Why"],
+        "correta": "C",
+        "explicacao": "'What' is used to ask 'What is your name?'."
+    },
+    {
+        "materia": "Inglês",
+        "nivel": "Iniciante",
+        "pergunta": "What does 'Sometimes' mean in Portuguese?",
+        "alternativas": ["A) Sempre", "B) Nunca", "C) Às vezes", "D) Agora", "E) Ontem"],
+        "correta": "C",
+        "explicacao": "'Sometimes' means às vezes."
+    },
+    {
+        "materia": "Inglês",
+        "nivel": "Iniciante",
+        "pergunta": "Complete the negative sentence in the past: 'We _____ go to the party yesterday.'",
+        "alternativas": ["A) don't", "B) doesn't", "C) didn't", "D) wasn't", "E) weren't"],
+        "correta": "C",
+        "explicacao": "Negative sentences in the Simple Past use the auxiliary 'didn't' + base verb."
+    },
+
+    {
+        "materia": "Matemática",
+        "nivel": "Intermediário",
+        "pergunta": "Qual é a soma das raízes da equação exponencial $2^{2x} - 12 \\cdot 2^x + 32 = 0$?",
+        "alternativas": ["A) 3", "B) 5", "C) 6", "D) 8", "E) 12"],
+        "correta": "B",
+        "explicacao": "Fazendo $2^x = y$, temos $y^2 - 12y + 32 = 0$, cujas raízes são $y_1 = 4$ e $y_2 = 8$. Assim, $2^{x_1} = 4 \\implies x_1 = 2$ e $2^{x_2} = 8 \\implies x_2 = 3$. Soma: $2 + 3 = 5$."
+    },
+    {
+        "materia": "Matemática",
+        "nivel": "Intermediário",
+        "pergunta": "Em uma Progressão Aritmética, o 4º termo é $17$ e o 9º termo é $42$. Qual é a razão dessa PA?",
+        "alternativas": ["A) 3", "B) 4", "C) 5", "D) 6", "E) 7"],
+        "correta": "C",
+        "explicacao": "$a_9 = a_4 + 5r \\implies 42 = 17 + 5r \\implies 5r = 25 \\implies r = 5$."
+    },
+    {
+        "materia": "Matemática",
+        "nivel": "Intermediário",
+        "pergunta": "Quantos números pares de 3 algarismos distintos podem ser formados utilizando apenas os dígitos $1, 2, 3, 4, 5, 6$?",
+        "alternativas": ["A) 40", "B) 60", "C) 80", "D) 100", "E) 120"],
+        "correta": "B",
+        "explicacao": "Para ser par, a unidade tem 3 opções (2, 4 ou 6). Sobram 5 opções para a centena e 4 para a dezena: $5 \\times 4 \\times 3 = 60$."
+    },
+    {
+        "materia": "Matemática",
+        "nivel": "Intermediário",
+        "pergunta": "Sabendo que $\\sin(x) + \\cos(x) = \\frac{7}{5}$, qual é o valor de $\\sin(2x)$?",
+        "alternativas": ["A) 12/25", "B) 24/25", "C) 7/25", "D) 14/25", "E) 4/5"],
+        "correta": "B",
+        "explicacao": "Elevando ambos os lados ao quadrado: $\\sin^2(x) + 2\\sin(x)\\cos(x) + \\cos^2(x) = \\frac{49}{25} \\implies 1 + \\sin(2x) = \\frac{49}{25} \\implies \\sin(2x) = \\frac{24}{25}$."
+    },
+    {
+        "materia": "Matemática",
+        "nivel": "Intermediário",
+        "pergunta": "Um capital de R$ 5.000,00 é aplicado a juros compostos à taxa de 10% ao ano durante 2 anos. Qual será o montante ao final desse período?",
+        "alternativas": ["A) R$ 6.000,00", "B) R$ 6.050,00", "C) R$ 6.100,00", "D) R$ 5.500,00", "E) R$ 6.250,00"],
+        "correta": "B",
+        "explicacao": "$M = C(1 + i)^t = 5000(1,1)^2 = 5000 \\cdot 1,21 = 6.050,00$."
+    },
+    {
+        "materia": "Matemática",
+        "nivel": "Intermediário",
+        "pergunta": "A distância do ponto $P(3, 4)$ à reta de equação $3x + 4y - 5 = 0$ é igual a:",
+        "alternativas": ["A) 2", "B) 3", "C) 4", "D) 5", "E) 6"],
+        "correta": "C",
+        "explicacao": "$d = \\frac{|3(3) + 4(4) - 5|}{\\sqrt{3^2 + 4^2}} = \\frac{|9 + 16 - 5|}{\\sqrt{25}} = \\frac{20}{5} = 4$."
+    },
+    {
+        "materia": "Matemática",
+        "nivel": "Intermediário",
+        "pergunta": "Para que valores reais de $k$ a equação quadrática $x^2 - 6x + k = 0$ possui duas raízes reais e distintas?",
+        "alternativas": ["A) k < 9", "B) k > 9", "C) k = 9", "D) k < 6", "E) k > 6"],
+        "correta": "A",
+        "explicacao": "Para duas raízes reais e distintas, $\\Delta > 0$: $(-6)^2 - 4(1)(k) > 0 \\implies 36 - 4k > 0 \\implies 4k < 36 \\implies k < 9$."
+    },
+    {
+        "materia": "Matemática",
+        "nivel": "Intermediário",
+        "pergunta": "Um tanque em formato de paralelepípedo reto-retângulo mede $2\\text{ m}$ de comprimento, $1,5\\text{ m}$ de largura e $1\\text{ m}$ de altura. Qual é a sua capacidade máxima em litros?",
+        "alternativas": ["A) 300 litros", "B) 1.500 litros", "C) 3.000 litros", "D) 30.000 litros", "E) 4.500 litros"],
+        "correta": "C",
+        "explicacao": "$V = 2 \\cdot 1,5 \\cdot 1 = 3\\text{ m}^3$. Como $1\\text{ m}^3 = 1.000\\text{ litros}$, a capacidade é $3.000\\text{ litros}$."
+    },
+    {
+        "materia": "Matemática",
+        "nivel": "Intermediário",
+        "pergunta": "Qual é o valor de $x$ que satisfaz a equação matricial $\\det \\begin{pmatrix} x & 2 \\\\ 3 & x - 1 \\end{pmatrix} = 0$, sabendo que $x > 0$?",
+        "alternativas": ["A) 1", "B) 2", "C) 3", "D) 4", "E) 6"],
+        "correta": "C",
+        "explicacao": "$x(x - 1) - 6 = 0 \\implies x^2 - x - 6 = 0$. As raízes são $3$ e $-2$. Como $x > 0$, $x = 3$."
+    },
+    {
+        "materia": "Matemática",
+        "nivel": "Intermediário",
+        "pergunta": "Ao lançar uma moeda honesta 3 vezes seguidas, qual é a probabilidade de obter exatamente 2 caras?",
+        "alternativas": ["A) 1/8", "B) 1/4", "C) 3/8", "D) 1/2", "E) 5/8"],
+        "correta": "C",
+        "explicacao": "Total de resultados = $2^3 = 8$. Casos favoráveis: $(C,C,K), (C,K,C), (K,C,C)$ (3 casos). Probabilidade $= \\frac{3}{8}$."
+    },
+    {
+        "materia": "Português",
+        "nivel": "Intermediário",
+        "pergunta": "Assinale a alternativa em que a palavra 'que' exerce a função de pronome relativo:",
+        "alternativas": [
+            "A) Espero que todos sejam aprovados.",
+            "B) O fuzil que o soldado limpou está pronto.",
+            "C) Correu tanto que ficou exausto.",
+            "D) Estude muito, que a prova está próxima.",
+            "E) Que bela formatura presenciamos!"
+        ],
+        "correta": "B",
+        "explicacao": "Em 'O fuzil que o soldado limpou', o termo 'que' pode ser substituído por 'o qual' e retoma o substantivo antecedente 'fuzil'."
+    },
+    {
+        "materia": "Português",
+        "nivel": "Intermediário",
+        "pergunta": "Assinale a alternativa em que a concordância verbal está de acordo com a norma culta:",
+        "alternativas": [
+            "A) Aluga-se casas perto do quartel.",
+            "B) Tratam-se de assuntos muito sigilosos.",
+            "C) Fazem três meses que não chove na região.",
+            "D) Consertam-se aparelhos eletrônicos nesta loja.",
+            "E) Houveram muitos acidentes na rodovia."
+        ],
+        "correta": "D",
+        "explicacao": "Com verbo transitivo direto + pronome apassivador 'se', o verbo concorda com o sujeito paciente plural ('aparelhos eletrônicos'): 'Consertam-se'."
+    },
+    {
+        "materia": "Português",
+        "nivel": "Intermediário",
+        "pergunta": "Na oração 'Ainda que chova forte, a marcha será realizada', a oração subordinada adverbial classifica-se como:",
+        "alternativas": [
+            "A) Causal",
+            "B) Condicional",
+            "C) Concessiva",
+            "D) Consecutiva",
+            "E) Proporcional"
+        ],
+        "correta": "C",
+        "explicacao": "A locução conjuntiva 'ainda que' (equivalente a 'embora') introduz uma ideia de concessão/ressalva."
+    },
+    {
+        "materia": "Português",
+        "nivel": "Intermediário",
+        "pergunta": "Assinale a alternativa em que a colocação pronominal está INCORRETA segundo a norma padrão:",
+        "alternativas": [
+            "A) Ninguém me avisou sobre a mudança de horário.",
+            "B) Me empreste sua caneta por favor.",
+            "C) Em se tratando de disciplina, ele é exemplar.",
+            "D) Aquilo nos deixou bastante preocupados.",
+            "E) Não se esqueça de revisar o gabarito."
+        ],
+        "correta": "B",
+        "explicacao": "Na norma culta, não se inicia período com pronome oblíquo átono ('Me'). O correto seria 'Empreste-me'."
+    },
+    {
+        "materia": "Português",
+        "nivel": "Intermediário",
+        "pergunta": "Qual alternativa apresenta erro de regência verbal?",
+        "alternativas": [
+            "A) O candidato aspira ao cargo de sargento.",
+            "B) Os soldados obedeceram às ordens superiores.",
+            "C) Esqueci-me do material de estudo.",
+            "D) Prefiro estudar matemática do que português.",
+            "E) O médico assistiu o paciente durante a cirurgia."
+        ],
+        "correta": "D",
+        "explicacao": "O verbo 'preferir' exige a preposição 'a' e rejeita 'do que': o correto é 'Prefiro estudar matemática a português'."
+    },
+    {
+        "materia": "Português",
+        "nivel": "Intermediário",
+        "pergunta": "Em 'A entrega das medalhas foi feita pelo comandante', o termo destacado 'pelo comandante' exerce a função sintática de:",
+        "alternativas": [
+            "A) Objeto indireto",
+            "B) Adjunto adverbial de meio",
+            "C) Agente da passiva",
+            "D) Complemento nominal",
+            "E) Sujeito simples"
+        ],
+        "correta": "C",
+        "explicacao": "Na voz passiva analítica, o termo preposicionado que pratica a ação verbal ('pelo comandante') é o agente da passiva."
+    },
+    {
+        "materia": "Português",
+        "nivel": "Intermediário",
+        "pergunta": "Assinale a alternativa em que o acento indicativo de crase é facultativo:",
+        "alternativas": [
+            "A) Entreguei o relatório à diretora.",
+            "B) Dirigimo-nos à nossa unidade militar.",
+            "C) Sairemos exatamente às oito horas.",
+            "D) Refiro-me àquela questão da prova.",
+            "E) Fomos à Bahia nas férias."
+        ],
+        "correta": "B",
+        "explicacao": "Antes de pronome possessivo feminino singular ('nossa'), o uso do artigo (e consequentemente da crase) é facultativo."
+    },
+    {
+        "materia": "Português",
+        "nivel": "Intermediário",
+        "pergunta": "Na frase 'Tenho certeza de que você vencerá', a oração 'de que você vencerá' classifica-se como subordinada substantiva:",
+        "alternativas": [
+            "A) Objetiva indireta",
+            "B) Completiva nominal",
+            "C) Subjetiva",
+            "D) Predicativa",
+            "E) Apositiva"
+        ],
+        "correta": "B",
+        "explicacao": "A oração completa o sentido do substantivo abstrato 'certeza' por meio da preposição 'de', sendo completiva nominal."
+    },
+    {
+        "materia": "Português",
+        "nivel": "Intermediário",
+        "pergunta": "Assinale a palavra que NÃO recebe acento gráfico segundo o Acordo Ortográfico vigente:",
+        "alternativas": [
+            "A) Heroico",
+            "B) Herói",
+            "C) Troféu",
+            "D) Chapéu",
+            "E) Anéis"
+        ],
+        "correta": "A",
+        "explicacao": "Os ditongos abertos 'ei' e 'oi' perderam o acento nas palavras paroxítonas ('heroico', 'ideia', 'jiboia'). Nas oxítonas ('herói', 'troféu') o acento permanece."
+    },
+    {
+        "materia": "Português",
+        "nivel": "Intermediário",
+        "pergunta": "Identifique a figura de linguagem na frase: 'O bronze troava nos campos de batalha' (usando 'bronze' no lugar de 'canhões'):",
+        "alternativas": [
+            "A) Metáfora",
+            "B) Metonímia",
+            "C) Eufemismo",
+            "D) Pleonasmo",
+            "E) Catacrese"
+        ],
+        "correta": "B",
+        "explicacao": "A substituição do objeto ('canhões') pela matéria-prima de que é feito ('bronze') é um caso clássico de metonímia."
+    },
+    {
+        "materia": "História do Brasil",
+        "nivel": "Intermediário",
+        "pergunta": "Qual tratado assinado em 1750 anulou o Tratado de Tordesilhas e adotou o princípio do 'uti possidetis' para definir as fronteiras do Brasil?",
+        "alternativas": [
+            "A) Tratado de Utrecht",
+            "B) Tratado de Madri",
+            "C) Tratado de Santo Ildefonso",
+            "D) Tratado de Badajós",
+            "E) Tratado de Methuen"
+        ],
+        "correta": "B",
+        "explicacao": "Negociado pelo brasileiro Alexandre de Gusmão, o Tratado de Madri (1750) reconheceu a posse da terra a quem efetivamente a ocupava ('uti possidetis')."
+    },
+    {
+        "materia": "História do Brasil",
+        "nivel": "Intermediário",
+        "pergunta": "A Guerra dos Emboabas (1707-1709), ocorrida na região das Minas Gerais, opôs:",
+        "alternativas": [
+            "A) Senhores de engenho de Olinda e comerciantes de Recife.",
+            "B) Bandeirantes paulistas e forasteiros portugueses/de outras regiões pelo controle das jazidas de ouro.",
+            "C) Colonos maranhenses e padres jesuítas.",
+            "D) tropas portuguesas e invasores franceses no Rio de Janeiro.",
+            "E) Estancieiros gaúchos e o governo imperial."
+        ],
+        "correta": "B",
+        "explicacao": "Os paulistas, descobridores do ouro, enfrentaram os 'emboabas' (forasteiros liderados por Manuel Nunes Viana)."
+    },
+    {
+        "materia": "História do Brasil",
+        "nivel": "Intermediário",
+        "pergunta": "Qual revolta regencial ocorrida no Pará (1835-1840) foi a única na qual as camadas populares (indígenas, negros e mestiços) chegaram efetivamente ao poder provincial?",
+        "alternativas": [
+            "A) Sabinada",
+            "B) Balaiada",
+            "C) Cabanagem",
+            "D) Revolta dos Malês",
+            "E) Revolução Praieira"
+        ],
+        "correta": "C",
+        "explicacao": "A Cabanagem, no Grão-Pará, teve forte participação popular e tomou a capital Belém em 1835."
+    },
+    {
+        "materia": "História do Brasil",
+        "nivel": "Intermediário",
+        "pergunta": "A Tarifa Alves Branco, decretada em 1844 durante o Segundo Reinado, teve como principal consequência:",
+        "alternativas": [
+            "A) O fim imediato do tráfico negreiro.",
+            "B) O aumento das taxas alfandegárias sobre produtos importados, estimulando um surto industrial no Brasil.",
+            "C) A abertura dos portos exclusivamente à Inglaterra.",
+            "D) A criação do Poder Moderador.",
+            "E) A doação de terras públicas aos imigrantes europeus."
+        ],
+        "correta": "B",
+        "explicacao": "Ao elevar tarifas de 15% para 30% a 60%, a Tarifa Alves Branco favoreceu investimentos internos, como os do Barão de Mauá."
+    },
+    {
+        "materia": "História do Brasil",
+        "nivel": "Intermediário",
+        "pergunta": "O que foi a 'Dezembrada', ocorrida em dezembro de 1868 durante a Guerra do Paraguai?",
+        "alternativas": [
+            "A) A assinatura do tratado de paz em Assunção.",
+            "B) Uma série de vitórias decisivas do Exército Brasileiro sob o comando de Caxias (Itororó, Avaí e Lomas Valentinas).",
+            "C) A invasão paraguaia ao território do Mato Grosso.",
+            "D) A batalha naval do Riachuelo.",
+            "E) A morte de Solano López em Cerro Corá."
+        ],
+        "correta": "B",
+        "explicacao": "Comandada por Duque de Caxias, a Dezembrada desarticulou o exército paraguaio em dezembro de 1868."
+    },
+    {
+        "materia": "História do Brasil",
+        "nivel": "Intermediário",
+        "pergunta": "Na República Velha, a 'Política dos Governadores', articulada pelo presidente Campos Sales, consistia em:",
+        "alternativas": [
+            "A) Intervenção militar direta em todos os estados do Nordeste.",
+            "B) Apoio mútuo entre o Presidente da República e as oligarquias estaduais através da Comissão Verificadora de Poderes.",
+            "C) Eleição direta para prefeitos apenas nas capitais.",
+            "D) Criação de partidos políticos nacionais centralizados.",
+            "E) Reforma agrária nas regiões cafeeiras."
+        ],
+        "correta": "B",
+        "explicacao": "O governo federal garantia a diplomação dos deputados aliados aos governadores estaduais, e em troca recebia apoio irrestrito no Congresso."
+    },
+    {
+        "materia": "História do Brasil",
+        "nivel": "Intermediário",
+        "pergunta": "O movimento tenentista da década de 1920 teve como um de seus episódios mais marcantes:",
+        "alternativas": [
+            "A) A Revolta da Vacina (1904).",
+            "B) Os 18 do Forte de Copacabana (1922) e a Coluna Prestes (1925-1927).",
+            "C) A Revolta da Chibata (1910).",
+            "D) A Guerra do Contestado (1912-1916).",
+            "E) A Intentona Integralista (1938)."
+        ],
+        "correta": "B",
+        "explicacao": "Jovens oficiais do Exército lutavam contra a corrupção oligárquica e exigiam o voto secreto."
+    },
+    {
+        "materia": "História do Brasil",
+        "nivel": "Intermediário",
+        "pergunta": "Qual foi o pretexto utilizado por Getúlio Vargas para cancelar as eleições de 1938 e instaurar a ditadura do Estado Novo em novembro de 1937?",
+        "alternativas": [
+            "A) A Revolução Constitucionalista de São Paulo.",
+            "B) A divulgação do falso 'Plano Cohen', atribuído aos comunistas.",
+            "C) O afundamento de navios brasileiros por submarinos alemães.",
+            "D) A renúncia do presidente Washington Luís.",
+            "E) A crise da bolsa de Nova York."
+        ],
+        "correta": "B",
+        "explicacao": "O Plano Cohen foi um documento forjado usado pelo governo para justificar o fechamento do Congresso e a outorga da Constituição de 1937."
+    },
+    {
+        "materia": "História do Brasil",
+        "nivel": "Intermediário",
+        "pergunta": "Durante o governo de Eurico Gaspar Dutra (1946-1951), o plano econômico SALTE priorizava investimentos nas áreas de:",
+        "alternativas": [
+            "A) Siderurgia, Agricultura, Lazer, Turismo e Educação.",
+            "B) Saúde, Alimentação, Transporte e Energia.",
+            "C) Segurança, Armamento, Logística, Tecnologia e Economia.",
+            "D) Saneamento, Aviação, Lavoura, Trabalho e Exportação.",
+            "E) Saúde, Administração, Telecomunicações e Educação."
+        ],
+        "correta": "B",
+        "explicacao": "SALTE é a sigla para Saúde, Alimentação, Transporte e Energia."
+    },
+    {
+        "materia": "História do Brasil",
+        "nivel": "Intermediário",
+        "pergunta": "Em 1961, para permitir a posse de João Goulart sem uma guerra civil, o Congresso Nacional aprovou uma emenda constitucional que instituiu no Brasil o sistema:",
+        "alternativas": [
+            "A) Monárquico constitucional.",
+            "B) Parlamentarista, tendo Tancredo Neves como Primeiro-Ministro.",
+            "C) Semipresidencialista.",
+            "D) Unipartidário.",
+            "E) Federativo descentralizado."
+        ],
+        "correta": "B",
+        "explicacao": "O parlamentarismo vigorou de setembro de 1961 até janeiro de 1963, quando um plebiscito restabeleceu o presidencialismo."
+    },
+    {
+        "materia": "Geografia do Brasil",
+        "nivel": "Intermediário",
+        "pergunta": "Na classificação do relevo brasileiro elaborada por Jurandyr Ross, o território nacional é dividido em três grandes unidades geomorfológicas:",
+        "alternativas": [
+            "A) Planaltos, Planícies e Depressões.",
+            "B) Dobramentos Modernos, Escudos Cristalinos e Fossas.",
+            "C) Planaltos, Montanhas e Cordilheiras.",
+            "D) Serras, Chapadas e Restingas.",
+            "E) Planícies Costeiras, Tabuleiros e Vales."
+        ],
+        "correta": "A",
+        "explicacao": "Jurandyr Ross (1989) classificou o relevo brasileiro em 28 unidades distribuídas entre Planaltos, Planícies e Depressões."
+    },
+    {
+        "materia": "Geografia do Brasil",
+        "nivel": "Intermediário",
+        "pergunta": "O que são os 'rios voadores' que influenciam diretamente o regime de chuvas das regiões Centro-Oeste, Sudeste e Sul do Brasil?",
+        "alternativas": [
+            "A) Correntes marítimas quentes do Oceano Atlântico.",
+            "B) Massas de ar carregadas de umidade originadas pela evapotranspiração da Floresta Amazônica.",
+            "C) Ventos secos vindos da Cordilheira dos Andes.",
+            "D) Frentes frias originadas na Antártida.",
+            "E) Nuvens de poeira vindas do deserto do Saara."
+        ],
+        "correta": "B",
+        "explicacao": "A Amazônia bombeia bilhões de toneladas de vapor d'água para a atmosfera, que são barradas pelos Andes e desviadas para o centro-sul do Brasil."
+    },
+    {
+        "materia": "Geografia do Brasil",
+        "nivel": "Intermediário",
+        "pergunta": "Qual sub-região do Nordeste brasileiro funciona como uma faixa de transição entre a Zona da Mata (úmida) e o Sertão (semiárido)?",
+        "alternativas": [
+            "A) Meio-Norte",
+            "B) Agreste",
+            "C) Recôncavo Baiano",
+            "D) Chapada Diamantina",
+            "E) Polígono das Secas"
+        ],
+        "correta": "B",
+        "explicacao": "O Agreste situa-se no Planalto da Borborema e apresenta policultura e pecuária leiteira abastecendo o litoral."
+    },
+    {
+        "materia": "Geografia do Brasil",
+        "nivel": "Intermediário",
+        "pergunta": "O projeto 'Calha Norte', implantado pelo governo brasileiro na década de 1980, tem como objetivo principal:",
+        "alternativas": [
+            "A) Construir hidrelétricas no Rio São Francisco.",
+            "B) Aumentar a presença militar e promover a ocupação e defesa das fronteiras amazônicas ao norte dos rios Solimões e Amazonas.",
+            "C) Criar zonas de livre comércio no Sul do país.",
+            "D) Interligar as ferrovias do Sudeste ao porto de Santos.",
+            "E) Despoluir a Baía de Guanabara."
+        ],
+        "correta": "B",
+        "explicacao": "O Programa Calha Norte visa garantir a soberania nacional e a vigilância das fronteiras setentrionais da Amazônia."
+    },
+    {
+        "materia": "Geografia do Brasil",
+        "nivel": "Intermediário",
+        "pergunta": "O fenômeno climático 'El Niño' provoca, de modo geral, quais efeitos no território brasileiro?",
+        "alternativas": [
+            "A) Secas severas no Sul e chuvas torrenciais no Sertão nordestino.",
+            "B) Aumento das chuvas na Região Sul e estiagem/secas no Norte e Nordeste.",
+            "C) Nevascas intensas na Região Centro-Oeste.",
+            "D) Resfriamento anormal das águas do Oceano Pacífico.",
+            "E) Congelamento dos rios da Bacia Amazônica."
+        ],
+        "correta": "B",
+        "explicacao": "O aquecimento anormal das águas do Pacífico Equatorial (El Niño) bloqueia frentes frias no Sul (causando enchentes) e inibe chuvas no Norte/Nordeste."
+    },
+    {
+        "materia": "Geografia do Brasil",
+        "nivel": "Intermediário",
+        "pergunta": "A região conhecida como 'MATOPIBA' representa a principal fronteira agrícola moderna do Brasil e abrange áreas dos estados de:",
+        "alternativas": [
+            "A) Mato Grosso, Tocantins, Piauí e Bahia.",
+            "B) Maranhão, Tocantins, Piauí e Bahia.",
+            "C) Maranhão, Tocantins, Pará e Bahia.",
+            "D) Mato Grosso do Sul, Tocantins, Pernambuco e Alagoas.",
+            "E) Minas Gerais, Tocantins, Paraná e Bahia."
+        ],
+        "correta": "B",
+        "explicacao": "MATOPIBA é o acrônimo formado pelas iniciais de Maranhão, Tocantins, Piauí e Bahia, em área de Cerrado."
+    },
+    {
+        "materia": "Geografia do Brasil",
+        "nivel": "Intermediário",
+        "pergunta": "Qual é o principal recurso mineral extraído na Serra dos Carajás, localizada no sudeste do estado do Pará?",
+        "alternativas": [
+            "A) Carvão mineral",
+            "B) Minério de ferro (além de manganês, cobre e ouro)",
+            "C) Sal-gema",
+            "D) Urânio",
+            "E) Calcário"
+        ],
+        "correta": "B",
+        "explicacao": "A Província Mineral de Carajás (PA) detém uma das maiores reservas de minério de ferro de alto teor do mundo."
+    },
+    {
+        "materia": "Geografia do Brasil",
+        "nivel": "Intermediário",
+        "pergunta": "Na demografia brasileira atual, observa-se uma transição demográfica caracterizada por:",
+        "alternativas": [
+            "A) Explosão da taxa de natalidade e redução da expectativa de vida.",
+            "B) Queda acentuada nas taxas de fecundidade e envelhecimento progressivo da população (estreitamento da base da pirâmide).",
+            "C) Aumento da população rural em relação à urbana.",
+            "D) Predomínio de jovens abaixo de 15 anos na estrutura etária.",
+            "E) Estagnação total da expectativa de vida nos 50 anos."
+        ],
+        "correta": "B",
+        "explicacao": "A pirâmide etária brasileira vem estreitando sua base (menos nascimentos) e alargando o topo (maior longevidade)."
+    },
+    {
+        "materia": "Geografia do Brasil",
+        "nivel": "Intermediário",
+        "pergunta": "O Aquífero Guarani, um dos maiores reservatórios subterrâneos de água doce do mundo, estende-se principalmente sob qual bacia sedimentar brasileira?",
+        "alternativas": [
+            "A) Bacia Amazônica",
+            "B) Bacia Sedimentar do Paraná",
+            "C) Bacia do Parnaíba",
+            "D) Bacia do São Francisco",
+            "E) Bacia Potiguar"
+        ],
+        "correta": "B",
+        "explicacao": "O Aquífero Guarani ocupa áreas do Centro-Sul do Brasil (Bacia do Paraná), além de Paraguai, Uruguai e Argentina."
+    },
+    {
+        "materia": "Geografia do Brasil",
+        "nivel": "Intermediário",
+        "pergunta": "Como é denominado o fenômeno urbano em que o centro da cidade apresenta temperaturas significativamente mais elevadas que as áreas periféricas arborizadas?",
+        "alternativas": [
+            "A) Inversão térmica",
+            "B) Chuva ácida",
+            "C) Ilha de calor",
+            "D) Efeito estufa natural",
+            "E) Friagem"
+        ],
+        "correta": "C",
+        "explicacao": "A ilha de calor resulta da concentração de asfalto, concreto, poluição e pouca vegetação nos centros urbanos."
+    },
+    {
+        "materia": "Inglês",
+        "nivel": "Intermediário",
+        "pergunta": "Choose the correct alternative to complete the First Conditional sentence: 'If it _____ tomorrow, the field training will be canceled.'",
+        "alternativas": ["A) will rain", "B) rained", "C) rains", "D) raining", "E) would rain"],
+        "correta": "C",
+        "explicacao": "In First Conditional sentences: If + Simple Present ('rains'), will + base verb ('will be canceled')."
+    },
+    {
+        "materia": "Inglês",
+        "nivel": "Intermediário",
+        "pergunta": "Complete the Present Perfect sentence: 'The battalion _____ in this region since 2018.'",
+        "alternativas": ["A) operates", "B) operated", "C) has operated", "D) have operated", "E) is operating"],
+        "correta": "C",
+        "explicacao": "'Since 2018' indicates an action that started in the past and continues in the present -> Present Perfect ('has operated' for singular 'The battalion')."
+    },
+    {
+        "materia": "Inglês",
+        "nivel": "Intermediário",
+        "pergunta": "Choose the correct Passive Voice form of: 'The commander wrote the orders.'",
+        "alternativas": [
+            "A) The orders was written by the commander.",
+            "B) The orders were written by the commander.",
+            "C) The orders are written by the commander.",
+            "D) The orders wrote the commander.",
+            "E) The orders have written by the commander."
+        ],
+        "correta": "B",
+        "explicacao": "Simple Past active ('wrote') becomes 'were written' in the passive voice because 'The orders' is plural."
+    },
+    {
+        "materia": "Inglês",
+        "nivel": "Intermediário",
+        "pergunta": "What is the correct Question Tag for: 'She hasn't finished the report yet, _____?'",
+        "alternativas": ["A) hasn't she", "B) does she", "C) has she", "D) didn't she", "E) is she"],
+        "correta": "C",
+        "explicacao": "Negative main clause with 'hasn't' requires an affirmative question tag with the same auxiliary: 'has she?'."
+    },
+    {
+        "materia": "Inglês",
+        "nivel": "Intermediário",
+        "pergunta": "Choose the correct relative pronoun: 'The soldier _____ rifle jammed was quickly assisted.'",
+        "alternativas": ["A) who", "B) which", "C) whose", "D) whom", "E) where"],
+        "correta": "C",
+        "explicacao": "'Whose' indicates possession ('the soldier's rifle')."
+    },
+    {
+        "materia": "Inglês",
+        "nivel": "Intermediário",
+        "pergunta": "What does the phrasal verb 'give up' mean in 'A true soldier never gives up'?",
+        "alternativas": ["A) Continuar", "B) Desistir", "C) Acordar", "D) Decolar", "E) Procurar"],
+        "correta": "B",
+        "explicacao": "'Give up' means to stop trying / desistir."
+    },
+    {
+        "materia": "Inglês",
+        "nivel": "Intermediário",
+        "pergunta": "Complete the Second Conditional sentence: 'If I _____ you, I would study harder for the exam.'",
+        "alternativas": ["A) am", "B) was", "C) were", "D) be", "E) will be"],
+        "correta": "C",
+        "explicacao": "In formal English, Second Conditional uses 'were' for all persons with verb 'to be' ('If I were you')."
+    },
+    {
+        "materia": "Inglês",
+        "nivel": "Intermediário",
+        "pergunta": "Choose the correct modal verb: 'You _____ wear a helmet in the combat zone; it is mandatory.'",
+        "alternativas": ["A) might", "B) must", "C) could", "D) may", "E) would"],
+        "correta": "B",
+        "explicacao": "'Must' expresses strong obligation or necessity ('it is mandatory')."
+    },
+    {
+        "materia": "Inglês",
+        "nivel": "Intermediário",
+        "pergunta": "What is the meaning of the conjunction 'Although' in 'Although he was tired, he kept marching'?",
+        "alternativas": ["A) Portanto", "B) Porque", "C) Embora / Apesar de que", "D) Enquanto", "E) Caso"],
+        "correta": "C",
+        "explicacao": "'Although' introduces a contrast/concession (embora)."
+    },
+    {
+        "materia": "Inglês",
+        "nivel": "Intermediário",
+        "pergunta": "Complete with the correct preposition: 'The troops are looking forward _____ returning home.'",
+        "alternativas": ["A) for", "B) at", "C) to", "D) on", "E) in"],
+        "correta": "C",
+        "explicacao": "The expression 'look forward to' is followed by a gerund (-ing) and uses the preposition 'to'."
+    },
+
+    {
+        "materia": "Matemática",
+        "nivel": "Avançado",
+        "pergunta": "Qual é o valor de $x$ na equação logarítmica $\\log_2(x) + \\log_4(x) + \\log_{16}(x) = 7$?",
+        "alternativas": ["A) 4", "B) 8", "C) 16", "D) 32", "E) 64"],
+        "correta": "C",
+        "explicacao": "Mudando todos para a base 2: $\\log_2(x) + \\frac{1}{2}\\log_2(x) + \\frac{1}{4}\\log_2(x) = 7 \\implies \\frac{7}{4}\\log_2(x) = 7 \\implies \\log_2(x) = 4 \\implies x = 2^4 = 16$."
+    },
+    {
+        "materia": "Matemática",
+        "nivel": "Avançado",
+        "pergunta": "Quantos números inteiros positivos menores que $1.000$ possuem todos os seus algarismos distintos?",
+        "alternativas": ["A) 720", "B) 738", "C) 729", "D) 648", "E) 810"],
+        "correta": "B",
+        "explicacao": "1 algarismo: $9$ números ($1$ a $9$). 2 algarismos: $9 \\times 9 = 81$. 3 algarismos: $9 \\times 9 \\times 8 = 648$. Total $= 9 + 81 + 648 = 738$."
+    },
+    {
+        "materia": "Matemática",
+        "nivel": "Avançado",
+        "pergunta": "O termo independente de $x$ no desenvolvimento do binômio $\\left(x^2 + \\frac{1}{x}\\right)^6$ é igual a:",
+        "alternativas": ["A) 6", "B) 12", "C) 15", "D) 20", "E) 30"],
+        "correta": "C",
+        "explicacao": "$T_{p+1} = \\binom{6}{p}(x^2)^{6-p}(x^{-1})^p = \\binom{6}{p}x^{12-3p}$. Para termo independente: $12 - 3p = 0 \\implies p = 4$. Coeficiente $= \\binom{6}{4} = \\frac{6 \\cdot 5}{2} = 15$."
+    },
+    {
+        "materia": "Matemática",
+        "nivel": "Avançado",
+        "pergunta": "Uma esfera está inscrita em um cubo de aresta $6\\text{ cm}$. Qual é a razão entre o volume da esfera e o volume do cubo? (Use $\\pi = 3$)",
+        "alternativas": ["A) 1/2", "B) 1/3", "C) 2/3", "D) 3/4", "E) 1/4"],
+        "correta": "A",
+        "explicacao": "O diâmetro da esfera inscrita é igual à aresta do cubo ($2R = 6 \\implies R = 3$). $V_{\\text{cubo}} = 6^3 = 216$. $V_{\\text{esfera}} = \\frac{4}{3} \\cdot 3 \\cdot 3^3 = 108$. Razão $= \\frac{108}{216} = \\frac{1}{2}$."
+    },
+    {
+        "materia": "Matemática",
+        "nivel": "Avançado",
+        "pergunta": "Se $z = \\frac{1 + i}{1 - i}$, qual é o valor de $z^{2026}$?",
+        "alternativas": ["A) 1", "B) -1", "C) i", "D) -i", "E) 2i"],
+        "correta": "B",
+        "explicacao": "Multiplicando numerador e denominador por $(1+i)$: $z = \\frac{(1+i)^2}{1 - i^2} = \\frac{2i}{2} = i$. Como $2026 = 4 \\cdot 506 + 2$, temos $i^{2026} = i^2 = -1$."
+    },
+    {
+        "materia": "Matemática",
+        "nivel": "Avançado",
+        "pergunta": "Sabendo que $P(x) = x^3 + ax^2 + bx - 6$ é divisível por $(x - 1)$ e por $(x + 2)$, qual é o valor de $a + b$?",
+        "alternativas": ["A) 5", "B) 6", "C) 7", "D) 4", "E) 3"],
+        "correta": "A",
+        "explicacao": "$P(1) = 0 \\implies 1 + a + b - 6 = 0 \\implies a + b = 5$ (diretamente pelo Teorema de D'Alembert!)."
+    },
+    {
+        "materia": "Matemática",
+        "nivel": "Avançado",
+        "pergunta": "Determine o valor de $\\sin(75^\\circ) \\cdot \\cos(75^\\circ)$.",
+        "alternativas": ["A) 1/2", "B) 1/4", "C) √3/4", "D) √3/2", "E) 1"],
+        "correta": "B",
+        "explicacao": "Usando $\\sin(2x) = 2\\sin(x)\\cos(x)$, temos $\\sin(75^\\circ)\\cos(75^\\circ) = \\frac{\\sin(150^\\circ)}{2} = \\frac{1/2}{2} = \\frac{1}{4}$."
+    },
+    {
+        "materia": "Matemática",
+        "nivel": "Avançado",
+        "pergunta": "Qual é a área do triângulo formado pelos vértices $A(1, 1)$, $B(4, 5)$ e $C(7, 1)$ no plano cartesiano?",
+        "alternativas": ["A) 6", "B) 10", "C) 12", "D) 15", "E) 24"],
+        "correta": "C",
+        "explicacao": "A base $AC$ está sobre $y = 1$ e mede $7 - 1 = 6$. A altura relativa a $AC$ é $y_B - 1 = 5 - 1 = 4$. Área $= \\frac{6 \\cdot 4}{2} = 12$."
+    },
+    {
+        "materia": "Matemática",
+        "nivel": "Avançado",
+        "pergunta": "Em uma PA de 11 termos, a soma de todos os termos é igual a $176$. Qual é o valor do 6º termo ($a_6$)?",
+        "alternativas": ["A) 14", "B) 15", "C) 16", "D) 17", "E) 18"],
+        "correta": "C",
+        "explicacao": "Numa PA com número ímpar de termos, o termo central ($a_6$) é a média aritmética de todos os termos: $a_6 = \\frac{S_{11}}{11} = \\frac{176}{11} = 16$."
+    },
+    {
+        "materia": "Matemática",
+        "nivel": "Avançado",
+        "pergunta": "Qual é a equação da reta perpendicular à reta $2x - 3y + 6 = 0$ que passa pelo ponto $P(2, -1)$?",
+        "alternativas": [
+            "A) 3x + 2y - 4 = 0",
+            "B) 3x - 2y - 8 = 0",
+            "C) 2x + 3y - 1 = 0",
+            "D) 3x + 2y + 4 = 0",
+            "E) 2x - 3y - 7 = 0"
+        ],
+        "correta": "A",
+        "explicacao": "A reta dada tem $m_1 = \\frac{2}{3}$. A perpendicular tem $m_2 = -\\frac{3}{2}$. Logo: $y - (-1) = -\\frac{3}{2}(x - 2) \\implies 2y + 2 = -3x + 6 \\implies 3x + 2y - 4 = 0$."
+    },
+    {
+        "materia": "Português",
+        "nivel": "Avançado",
+        "pergunta": "Assinale a alternativa em que a partícula 'se' funciona como índice de indeterminação do sujeito:",
+        "alternativas": [
+            "A) Vendem-se terrenos perto da base aérea.",
+            "B) Confia-se em soldados bem treinados.",
+            "C) O recruta feriu-se durante a instrução.",
+            "D) Alugam-se apartamentos mobiliados.",
+            "E) Consertaram-se todas as viaturas."
+        ],
+        "correta": "B",
+        "explicacao": "Com verbo transitivo indireto ('confiar em'), o 'se' atua como índice de indeterminação do sujeito e o verbo permanece obrigatoriamente na 3ª pessoa do singular."
+    },
+    {
+        "materia": "Português",
+        "nivel": "Avançado",
+        "pergunta": "Na frase 'Não era homem que se assustasse facilmente', a oração subordinada destacada classifica-se como:",
+        "alternativas": [
+            "A) Subordinada substantiva objetiva direta",
+            "B) Subordinada adjetiva restritiva",
+            "C) Subordinada adverbial consecutiva",
+            "D) Subordinada substantiva predicativa",
+            "E) Subordinada adverbial causal"
+        ],
+        "correta": "B",
+        "explicacao": "O pronome relativo 'que' (= o qual) retoma o substantivo 'homem' e restringe seu sentido sem vírgula: oração subordinada adjetiva restritiva."
+    },
+    {
+        "materia": "Português",
+        "nivel": "Avançado",
+        "pergunta": "Assinale a alternativa em que há erro na flexão verbal:",
+        "alternativas": [
+            "A) Se você vir o comandante, avise-me imediatamente.",
+            "B) Quando nós reouvermos os documentos, seguiremos viagem.",
+            "C) Eles mantiveram a posição durante toda a noite.",
+            "D) Se ele propor um novo plano, analisaremos.",
+            "E) Os soldados intervieram rapidamente no conflito."
+        ],
+        "correta": "D",
+        "explicacao": "O verbo 'propor' segue a conjugação de 'pôr'. No futuro do subjuntivo, o correto é 'Se ele propuser' (e não 'propor')."
+    },
+    {
+        "materia": "Português",
+        "nivel": "Avançado",
+        "pergunta": "Em qual alternativa a crase foi empregada de forma INCORRETA?",
+        "alternativas": [
+            "A) Refiro-me à que saiu mais cedo da sala.",
+            "B) Fomos até à porta do quartel recebê-lo.",
+            "C) O navio chegou à terra firme após três meses no mar.",
+            "D) A redação foi escrita à maneira de Machado de Assis.",
+            "E) Voltei à casa dos meus pais no feriado."
+        ],
+        "correta": "C",
+        "explicacao": "Quando a palavra 'terra' é usada no sentido oposto a 'bordo' (chão firme) e não vem determinada por modificador, não admite artigo nem crase: 'chegou a terra firme'."
+    },
+    {
+        "materia": "Português",
+        "nivel": "Avançado",
+        "pergunta": "Na oração 'Considero o candidato apto para a função', os termos 'o candidato' e 'apto' classificam-se sintaticamente, respectivamente, como:",
+        "alternativas": [
+            "A) Objeto direto e adjunto adnominal",
+            "B) Objeto direto e predicativo do objeto",
+            "C) Sujeito e predicativo do sujeito",
+            "D) Objeto indireto e complemento nominal",
+            "E) Objeto direto e adjunto adverbial"
+        ],
+        "correta": "B",
+        "explicacao": "O verbo transobjetivo 'considerar' exige objeto direto ('o candidato') e atribui-lhe uma qualidade momentânea/opinativa ('apto' = predicativo do objeto)."
+    },
+    {
+        "materia": "Português",
+        "nivel": "Avançado",
+        "pergunta": "Assinale a alternativa em que a concordância nominal está rigorosamente correta segundo a gramática normativa:",
+        "alternativas": [
+            "A) Bastantes alunos foram aprovados na primeira fase.",
+            "B) É proibida entrada de pessoas estranhas.",
+            "C) A tenente mesmo entregou as medalhas.",
+            "D) Segue anexo ao processo as certidões negativas.",
+            "E) Eles estavam alerta, mas meio cansadas."
+        ],
+        "correta": "A",
+        "explicacao": "Quando 'bastante' equivale a 'muitos' (adjetivo/pronome indefinido), flexiona-se no plural: 'Bastantes alunos'."
+    },
+    {
+        "materia": "Português",
+        "nivel": "Avançado",
+        "pergunta": "Qual alternativa apresenta uma oração reduzida de gerúndio com valor concessivo?",
+        "alternativas": [
+            "A) Chegando ao quartel, apresentou-se ao oficial.",
+            "B) Mesmo estudando pouco, conseguiu uma boa nota.",
+            "C) Treinando todos os dias, você atingirá o índice.",
+            "D) O pelotão marchava cantando hinos militares.",
+            "E) Faltando munição, a tropa recuou."
+        ],
+        "correta": "B",
+        "explicacao": "'Mesmo estudando pouco' equivale a 'Embora estudasse pouco', expressando concessão."
+    },
+    {
+        "materia": "Português",
+        "nivel": "Avançado",
+        "pergunta": "Identifique a figura de sintaxe presente no verso: 'Os bons viam a vida passar; os maus, a morte chegar.'",
+        "alternativas": [
+            "A) Anáfora",
+            "B) Zeugma",
+            "C) Polissíndeto",
+            "D) Pleonasmo vicioso",
+            "E) Silepse de número"
+        ],
+        "correta": "B",
+        "explicacao": "O zeugma é a omissão de um termo já expresso anteriormente na frase (no caso, o verbo 'viam' omitido após 'os maus,')."
+    },
+    {
+        "materia": "Português",
+        "nivel": "Avançado",
+        "pergunta": "Assinale a alternativa em que o verbo 'haver' está empregado de forma INCORRETA:",
+        "alternativas": [
+            "A) Deve haver soluções melhores para o problema.",
+            "B) Hão de existir caminhos mais seguros.",
+            "C) Houve por bem o diretor cancelar o evento.",
+            "D) Devem haver muitos candidatos na fila.",
+            "E) Os soldados se houveram com bravura no combate."
+        ],
+        "correta": "D",
+        "explicacao": "Na locução verbal 'deve haver', o verbo principal 'haver' (sentido de existir) é impessoal e transmite sua impessoalidade ao auxiliar: o correto é 'Deve haver muitos candidatos'."
+    },
+    {
+        "materia": "Português",
+        "nivel": "Avançado",
+        "pergunta": "Na palavra 'aguardente', ocorre composição por aglutinação. Em qual alternativa TODAS as palavras são formadas por derivação regressiva (deverbal)?",
+        "alternativas": [
+            "A) O choro, o combate, a compra",
+            "B) O entardecer, o olhar, o jantar",
+            "C) Girassol, passatempo, pontapé",
+            "D) Desleal, infeliz, refazer",
+            "E) Cafeteira, pedreiro, livraria"
+        ],
+        "correta": "A",
+        "explicacao": "'Choro' (de chorar), 'combate' (de combater) e 'compra' (de comprar) são substantivos abstratos formados pela redução da terminação verbal."
+    },
+    {
+        "materia": "História do Brasil",
+        "nivel": "Avançado",
+        "pergunta": "A 'Derrama', estopim da Inconfidência Mineira em 1789, consistia em:",
+        "alternativas": [
+            "A) Isenção de impostos concedida aos mineradores que descobrissem novas jazidas.",
+            "B) Cobrança compulsória dos impostos atrasados (quinto) quando a capitania não atingia a cota anual de 100 arrobas de ouro.",
+            "C) Confisco imediato de todas as fazendas de café do Vale do Paraíba.",
+            "D) Proibição total da circulação de moedas de ouro dentro de Minas Gerais.",
+            "E) Taxa alfandegária cobrada exclusivamente sobre escravizados recém-chegados."
+        ],
+        "correta": "B",
+        "explicacao": "Para completar as 100 arrobas anuais exigidas pela Coroa, a Derrama permitia invadir casas e confiscar bens da população."
+    },
+    {
+        "materia": "História do Brasil",
+        "nivel": "Avançado",
+        "pergunta": "Qual foi a principal diferença entre a Constituição de 1824 e o projeto constitucional da 'Constituição da Mandioca' (1823)?",
+        "alternativas": [
+            "A) A Constituição de 1824 aboliu a escravidão, enquanto o projeto de 1823 a mantinha.",
+            "B) O projeto de 1823 limitava o poder do Imperador e adotava critério censitário baseado na produção de mandioca, enquanto a de 1824 criou o Poder Moderador.",
+            "C) A Constituição de 1824 instituiu a República Federativa, enquanto o projeto de 1823 defendia a Monarquia.",
+            "D) O projeto de 1823 estabelecia o sufrágio universal feminino.",
+            "E) A Constituição de 1824 extinguia o Senado vitalício."
+        ],
+        "correta": "B",
+        "explicacao": "D. Pedro I dissolveu a Assembleia Constituinte na 'Noite da Agonia' e outorgou a Constituição de 1824 com o Poder Moderador."
+    },
+    {
+        "materia": "História do Brasil",
+        "nivel": "Avançado",
+        "pergunta": "A Revolta dos Malês, ocorrida em Salvador em janeiro de 1835, diferenciou-se de outras rebeliões regenciais por ter sido liderada por:",
+        "alternativas": [
+            "A) Comerciantes portugueses contrários ao livre-comércio.",
+            "B) Escravizados e libertos africanos de religião islâmica (muçulmanos) alfabetizados em árabe.",
+            "C) Grandes latifundiários baianos separatistas.",
+            "D) Militares de baixa patente ligados ao Partido Restaurador.",
+            "E) Padres jesuítas expulsos pelo Marquês de Pombal."
+        ],
+        "correta": "B",
+        "explicacao": "Os malês eram africanos islamizados (hauçás e nagôs) que planejaram um levante contra a escravidão e a imposição religiosa."
+    },
+    {
+        "materia": "História do Brasil",
+        "nivel": "Avançado",
+        "pergunta": "O Convênio de Taubaté, assinado em 1906 pelos governadores de SP, MG e RJ, estabeleceu a política de valorização do café mediante:",
+        "alternativas": [
+            "A) A erradicação imediata de metade dos cafezais do Sudeste.",
+            "B) A compra e estocagem dos excedentes de café pelo governo federal com recursos de empréstimos externos.",
+            "C) A proibição de exportação de café para os Estados Unidos.",
+            "D) A estatização de todas as fazendas cafeeiras.",
+            "E) A substituição do café pela cultura da borracha amazônica."
+        ],
+        "correta": "B",
+        "explicacao": "O Estado comprava as sacas excedentes para reduzir a oferta mundial e sustentar artificialmente os preços internacionais do café."
+    },
+    {
+        "materia": "História do Brasil",
+        "nivel": "Avançado",
+        "pergunta": "O 'Encilhamento', crise financeira ocorrida nos primeiros anos da República Velha (governo Deodoro da Fonseca), foi provocado pela política econômica do ministro Rui Barbosa baseada em:",
+        "alternativas": [
+            "A) Forte contenção monetária e congelamento de salários.",
+            "B) Emissão desenfreada de papel-moeda e facilitação de crédito para estimular a industrialização, gerando especulação e inflação.",
+            "C) Dolarização integral da economia brasileira.",
+            "D) Estatização dos bancos estrangeiros no Brasil.",
+            "E) Confisco das cadernetas de poupança."
+        ],
+        "correta": "B",
+        "explicacao": "A emissão sem lastro levou à criação de empresas fantasmas na Bolsa de Valores, desvalorização da moeda e quebradeira geral."
+    },
+    {
+        "materia": "História do Brasil",
+        "nivel": "Avançado",
+        "pergunta": "Durante a Segunda Guerra Mundial, o alinhamento do Brasil aos Aliados (EUA) em 1942 foi consolidado após:",
+        "alternativas": [
+            "A) A invasão da ilha de Fernando de Noronha por tropas japonesas.",
+            "B) Os Acordos de Washington (financiamento da CSN e cessão de bases aéreas no Nordeste) e o torpedeamento de navios mercantes brasileiros por submarinos alemães.",
+            "C) A assinatura do Tratado de Versalhes.",
+            "D) O rompimento diplomático com a Inglaterra.",
+            "E) A queda do Muro de Berlim."
+        ],
+        "correta": "B",
+        "explicacao": "Vargas negociou financiamento americano para a siderurgia em troca de bases militares (como Parnamirim, em Natal) e declarou guerra ao Eixo após ataques a navios brasileiros."
+    },
+    {
+        "materia": "História do Brasil",
+        "nivel": "Avançado",
+        "pergunta": "A 'Instrução 113 da SUMOC', editada no governo Café Filho (1955) e amplamente utilizada por Juscelino Kubitschek, favoreceu o desenvolvimento industrial ao permitir:",
+        "alternativas": [
+            "A) A proibição total de empresas estrangeiras no setor automobilístico.",
+            "B) A importação de máquinas e equipamentos industriais por empresas estrangeiras sem cobertura cambial.",
+            "C) A nacionalização imediata das montadoras europeias.",
+            "D) O fim dos empréstimos do BNDE.",
+            "E) A criação do monopólio estatal na fabricação de eletrodomésticos."
+        ],
+        "correta": "B",
+        "explicacao": "A Instrução 113 da SUMOC atraiu maciços investimentos diretos estrangeiros (indústria automobilística, farmacêutica, etc.) durante o Plano de Metas."
+    },
+    {
+        "materia": "História do Brasil",
+        "nivel": "Avançado",
+        "pergunta": "As chamadas 'Reformas de Base' defendidas pelo governo João Goulart (1961-1964) incluíam propostas como:",
+        "alternativas": [
+            "A) Privatização da Petrobras e extinção do voto dos analfabetos.",
+            "B) Reforma agrária, reforma urbana, reforma tributária, reforma educacional e extensão do direito de voto aos analfabetos e praças militares.",
+            "C) Retorno ao regime monárquico parlamentarista.",
+            "D) Abertura comercial irrestrita e fim da CLT.",
+            "E) Fechamento do Congresso Nacional e bipartidarismo."
+        ],
+        "correta": "B",
+        "explicacao": "As Reformas de Base visavam alterar estruturas econômicas e sociais do país, gerando forte polarização política antes de 1964."
+    },
+    {
+        "materia": "História do Brasil",
+        "nivel": "Avançado",
+        "pergunta": "O 'Pacote de Abril' de 1977, decretado pelo presidente Ernesto Geisel após o fechamento temporário do Congresso, estabeleceu entre outras medidas:",
+        "alternativas": [
+            "A) Eleições diretas imediatas para Presidente da República.",
+            "B) A criação da figura do 'senador biônico' (eleito indiretamente), o aumento do mandato presidencial para 6 anos e a Lei Falcão.",
+            "C) A legalização imediata de todos os partidos comunistas.",
+            "D) A revogação da Lei de Segurança Nacional.",
+            "E) O fim do Colégio Eleitoral."
+        ],
+        "correta": "B",
+        "explicacao": "O Pacote de Abril buscou conter o avanço eleitoral da oposição (MDB) garantindo maioria governista no Senado e no Colégio Eleitoral."
+    },
+    {
+        "materia": "História do Brasil",
+        "nivel": "Avançado",
+        "pergunta": "A Guerra da Cisplatina (1825-1828), ocorrida no Primeiro Reinado, resultou:",
+        "alternativas": [
+            "A) Na anexação definitiva do território argentino ao Império do Brasil.",
+            "B) Na independência da Província Cisplatina, dando origem à República Oriental do Uruguai, após mediação britânica.",
+            "C) Na conquista da saída brasileira para o Oceano Pacífico.",
+            "D) Na abdicação imediata de D. Pedro II.",
+            "E) Na criação do Território Federal de Fernando de Noronha."
+        ],
+        "correta": "B",
+        "explicacao": "Após desgaste militar e financeiro entre Brasil e Províncias Unidas do Rio da Prata, a mediação inglesa criou o Uruguai como Estado-tampão em 1828."
+    },
+    {
+        "materia": "Geografia do Brasil",
+        "nivel": "Avançado",
+        "pergunta": "Na classificação climática de Arthur Strahler aplicada ao Brasil, qual massa de ar é a única de origem continental quente e seca que atua principalmente no verão sobre o Centro-Oeste e interior do Sul/Sudeste?",
+        "alternativas": [
+            "A) Massa Equatorial Continental (mEc)",
+            "B) Massa Tropical Continental (mTc)",
+            "C) Massa Tropical Atlântica (mTa)",
+            "D) Massa Polar Atlântica (mPa)",
+            "E) Massa Equatorial Atlântica (mEa)"
+        ],
+        "correta": "B",
+        "explicacao": "A mTc origina-se na Depressão do Chaco (quente e seca), diferentemente da mEc que nasce na Amazônia e é quente e úmida."
+    },
+    {
+        "materia": "Geografia do Brasil",
+        "nivel": "Avançado",
+        "pergunta": "Os 'Mares de Morros', domínio morfoclimático definido por Aziz Ab'Sáber, caracterizam-se por:",
+        "alternativas": [
+            "A) Relevo tabular plano com solos arenosos e vegetação de caatinga.",
+            "B) Topografia mamelonar (colinas arredondadas) modelada por intenso intemperismo químico em clima tropical úmido, originalmente coberta pela Mata Atlântica.",
+            "C) Planícies sedimentares inundáveis com vegetação complexa no Pantanal.",
+            "D) Coxilhas suaves cobertas por gramíneas no extremo sul.",
+            "E) Chapadões lateríticos cobertos por cerrado no Planalto Central."
+        ],
+        "correta": "B",
+        "explicacao": "O domínio dos Mares de Morros estende-se pela faixa litorânea oriental e serras do Sudeste, sujeito a deslizamentos em encostas desmatadas."
+    },
+    {
+        "materia": "Geografia do Brasil",
+        "nivel": "Avançado",
+        "pergunta": "O que é o 'bônus demográfico' (ou janela de oportunidade demográfica) vivenciado pelo Brasil nas últimas décadas?",
+        "alternativas": [
+            "A) Período em que o número de idosos aposentados supera o de trabalhadores ativos.",
+            "B) Período em que a População Economicamente Ativa (adultos em idade de trabalhar) é proporcionalmente maior que a população dependente (crianças e idosos).",
+            "C) Crescimento acelerado da taxa de natalidade nas áreas rurais.",
+            "D) Redução da expectativa de vida devido a epidemias urbanas.",
+            "E) Saldo migratório positivo de trabalhadores europeus."
+        ],
+        "correta": "B",
+        "explicacao": "O bônus demográfico ocorre quando a razão de dependência atinge seus menores níveis históricos, favorecendo o crescimento econômico se houver geração de empregos."
+    },
+    {
+        "materia": "Geografia do Brasil",
+        "nivel": "Avançado",
+        "pergunta": "Qual é a principal característica geológica que explica a concentração de reservas petrolíferas na camada do Pré-Sal brasileiro (Bacias de Santos e Campos)?",
+        "alternativas": [
+            "A) Intenso vulcanismo recente nas serras cristalinas do interior.",
+            "B) Acúmulo de matéria orgânica em lagos rasos durante a fragmentação do supercontinente Gondwana, posteriormente soterrados por espessa camada de sal evaporítico.",
+            "C) Erosão glacial ocorrida durante a última era do gelo na Amazônia.",
+            "D) Metamorfismo de rochas magmáticas no Escudo das Guianas.",
+            "E) Deposição de carvão mineral em bacias paleozoicas do Sul."
+        ],
+        "correta": "B",
+        "explicacao": "A camada de sal depositada na abertura do Oceano Atlântico funcionou como selo impermeável que reteve o petróleo formado abaixo dela."
+    },
+    {
+        "materia": "Geografia do Brasil",
+        "nivel": "Avançado",
+        "pergunta": "Na hierarquia urbana brasileira definida pelo IBGE (REGIC), a única cidade classificada no topo como 'Grande Metrópole Nacional' é:",
+        "alternativas": [
+            "A) Brasília",
+            "B) Rio de Janeiro",
+            "C) São Paulo",
+            "D) Belo Horizonte",
+            "E) Curitiba"
+        ],
+        "correta": "C",
+        "explicacao": "No estudo REGIC do IBGE, São Paulo ocupa o nível máximo ('Grande Metrópole Nacional'), seguida por Rio de Janeiro e Brasília ('Metrópoles Nacionais')."
+    },
+    {
+        "materia": "Geografia do Brasil",
+        "nivel": "Avançado",
+        "pergunta": "O processo de 'laterização' (formação de canga laterítica) ocorre frequentemente nos solos tropicais brasileiros (como no Cerrado) e consiste em:",
+        "alternativas": [
+            "A) Enriquecimento natural do solo com húmus e matéria orgânica.",
+            "B) Concentração superficial de óxidos de ferro e alumínio devido à intensa lixiviação causada por chuvas sazonais, formando uma crosta endurecida.",
+            "C) Salinização provocada pela irrigação excessiva no semiárido.",
+            "D) Congelamento permanente do subsolo em áreas de altitude.",
+            "E) Decomposição de rochas basálticas formando terra roxa."
+        ],
+        "correta": "B",
+        "explicacao": "A lixiviação remove nutrientes solúveis e concentra hidróxidos de ferro e alumínio, tornando o solo ácido e pobre se não corrigido (calagem)."
+    },
+    {
+        "materia": "Geografia do Brasil",
+        "nivel": "Avançado",
+        "pergunta": "A 'Amazônia Legal', instituída pelo governo brasileiro para fins de planejamento econômico e políticas públicas, abrange:",
+        "alternativas": [
+            "A) Apenas os estados da Região Norte do Brasil.",
+            "B) Os 7 estados da Região Norte, mais o estado de Mato Grosso e a porção oeste do Maranhão (a oeste do meridiano 44° O).",
+            "C) Toda a Bacia Hidrográfica Amazônica, incluindo territórios do Peru e Colômbia.",
+            "D) Exclusivamente a área coberta por floresta equatorial densa.",
+            "E) Os estados do Norte e todo o Nordeste brasileiro."
+        ],
+        "correta": "B",
+        "explicacao": "A Amazônia Legal corresponde a cerca de 59% do território brasileiro, englobando 9 estados (AC, AP, AM, PA, RO, RR, TO, MT e parte do MA)."
+    },
+    {
+        "materia": "Geografia do Brasil",
+        "nivel": "Avançado",
+        "pergunta": "No contexto da geopolítica e defesa das fronteiras brasileiras, o sistema integrado de vigilância terrestre implantado inicialmente na faixa de fronteira do Arco Sul denomina-se:",
+        "alternativas": [
+            "A) SIVAM / SIPAM",
+            "B) SISFRON (Sistema Integrado de Monitoramento de Fronteiras)",
+            "C) Amazônia Azul",
+            "D) Projeto RADAMBRASIL",
+            "E) ZEE (Zoneamento Ecológico-Econômico)"
+        ],
+        "correta": "B",
+        "explicacao": "O SISFRON é um projeto estratégico do Exército Brasileiro para monitoramento e controle das fronteiras terrestres."
+    },
+    {
+        "materia": "Geografia do Brasil",
+        "nivel": "Avançado",
+        "pergunta": "A 'inversão térmica', fenômeno atmosférico comum no inverno em grandes metrópoles como São Paulo, ocorre quando:",
+        "alternativas": [
+            "A) Uma camada de ar quente se sobrepõe a uma camada de ar frio próxima à superfície, impedindo as correntes ascendentes e retendo poluentes.",
+            "B) O ar frio sobe rapidamente provocando chuvas de granizo.",
+            "C) Os ventos alísios invertem sua direção no litoral nordestino.",
+            "D) A temperatura nos subúrbios torna-se maior que no centro comercial.",
+            "E) Ocorre precipitação de ácido sulfúrico devido à queima de biomassa."
+        ],
+        "correta": "A",
+        "explicacao": "Sem convecção vertical do ar, os poluentes ficam presos junto ao solo agravando doenças respiratórias."
+    },
+    {
+        "materia": "Geografia do Brasil",
+        "nivel": "Avançado",
+        "pergunta": "Qual bacia hidrográfica brasileira é considerada a maior bacia totalmente contida em território nacional?",
+        "alternativas": [
+            "A) Bacia Amazônica",
+            "B) Bacia do Tocantins-Araguaia",
+            "C) Bacia do Paraná",
+            "D) Bacia do Paraguai",
+            "E) Bacia do Uruguai"
+        ],
+        "correta": "B",
+        "explicacao": "A Bacia do Tocantins-Araguaia (onde fica a Usina de Tucuruí) está integralmente dentro do território brasileiro, ao contrário da Amazônica e da Platina."
+    },
+    {
+        "materia": "Inglês",
+        "nivel": "Avançado",
+        "pergunta": "Choose the correct alternative to complete the Third Conditional sentence: 'If the patrol _____ the map carefully, they wouldn't have lost their way.'",
+        "alternativas": [
+            "A) checked",
+            "B) has checked",
+            "C) had checked",
+            "D) would check",
+            "E) checks"
+        ],
+        "correta": "C",
+        "explicacao": "Third Conditional structure: If + Past Perfect ('had checked'), would have + Past Participle ('wouldn't have lost')."
+    },
+    {
+        "materia": "Inglês",
+        "nivel": "Avançado",
+        "pergunta": "Identify the sentence with the correct use of inversion after a negative adverbial:",
+        "alternativas": [
+            "A) Seldom the general speaks to the press.",
+            "B) Seldom does the general speak to the press.",
+            "C) Seldom the general does speak to the press.",
+            "D) Seldom speaks the general to the press.",
+            "E) Seldom is the general speak to the press."
+        ],
+        "correta": "B",
+        "explicacao": "When a sentence begins with a negative/restrictive adverb like 'Seldom', 'Never' or 'Hardly', subject-auxiliary inversion is required: 'Seldom does the general speak...'."
+    },
+    {
+        "materia": "Inglês",
+        "nivel": "Avançado",
+        "pergunta": "Complete with the correct form of the verb: 'It is high time the cadets _____ preparing for the final physical test.'",
+        "alternativas": [
+            "A) start",
+            "B) started",
+            "C) will start",
+            "D) have started",
+            "E) starting"
+        ],
+        "correta": "B",
+        "explicacao": "The expression 'It is (high) time' + subject is followed by the Past Subjunctive (identical in form to Simple Past: 'started') to express urgency."
+    },
+    {
+        "materia": "Inglês",
+        "nivel": "Avançado",
+        "pergunta": "Choose the correct Reported Speech version of: 'I will inspect the barracks tomorrow,' said the captain.",
+        "alternativas": [
+            "A) The captain said that he will inspect the barracks tomorrow.",
+            "B) The captain said that he would inspect the barracks the following day.",
+            "C) The captain said that he inspected the barracks the previous day.",
+            "D) The captain said that I would inspect the barracks tomorrow.",
+            "E) The captain said that he had inspected the barracks the next day."
+        ],
+        "correta": "B",
+        "explicacao": "In Reported Speech with a past reporting verb ('said'), 'will' shifts to 'would' and 'tomorrow' changes to 'the following day' / 'the next day'."
+    },
+    {
+        "materia": "Inglês",
+        "nivel": "Avançado",
+        "pergunta": "What does the modal deduction 'must have + past participle' express in: 'The bridge is destroyed; the enemy must have bombed it last night.'?",
+        "alternativas": [
+            "A) A past obligation that was not fulfilled.",
+            "B) A strong logical conclusion/certainty about a past event.",
+            "C) An impossibility in the present.",
+            "D) A polite request.",
+            "E) A future probability."
+        ],
+        "correta": "B",
+        "explicacao": "'Must have + past participle' expresses near certainty / logical deduction about something that happened in the past."
+    },
+    {
+        "materia": "Inglês",
+        "nivel": "Avançado",
+        "pergunta": "Choose the correct option: 'Neither the sergeant nor the soldiers _____ aware of the sudden change in plans.'",
+        "alternativas": [
+            "A) was",
+            "B) were",
+            "C) is",
+            "D) has been",
+            "E) be"
+        ],
+        "correta": "B",
+        "explicacao": "With 'Neither... nor...', the verb agrees with the closest subject ('the soldiers' = plural), so 'were' is correct."
+    },
+    {
+        "materia": "Inglês",
+        "nivel": "Avançado",
+        "pergunta": "What is the meaning of the idiomatic expression 'to bite the bullet'?",
+        "alternativas": [
+            "A) To surrender immediately to the enemy.",
+            "B) To face a difficult or painful situation with courage and determination.",
+            "C) To waste ammunition during training.",
+            "D) To spread false rumors in the camp.",
+            "E) To retreat without orders."
+        ],
+        "correta": "B",
+        "explicacao": "'To bite the bullet' is a military-origin idiom meaning to endure a painful or unavoidable situation bravely."
+    },
+    {
+        "materia": "Inglês",
+        "nivel": "Avançado",
+        "pergunta": "Complete with the correct linking word: '_____ the heavy fog, the helicopter managed to land safely.'",
+        "alternativas": [
+            "A) Although",
+            "B) Despite",
+            "C) However",
+            "D) Even though",
+            "E) Whereas"
+        ],
+        "correta": "B",
+        "explicacao": "'Despite' (or 'In spite of') is a preposition followed by a noun phrase ('the heavy fog'), whereas 'Although' and 'Even though' require a full clause (subject + verb)."
+    },
+    {
+        "materia": "Inglês",
+        "nivel": "Avançado",
+        "pergunta": "Choose the correct Causative Form: 'The officer had his uniform _____ before the parade.'",
+        "alternativas": [
+            "A) press",
+            "B) pressing",
+            "C) pressed",
+            "D) to press",
+            "E) presses"
+        ],
+        "correta": "C",
+        "explicacao": "Causative structure 'have + object + past participle' ('had his uniform pressed') indicates that someone else performed the service for him."
+    },
+    {
+        "materia": "Inglês",
+        "nivel": "Avançado",
+        "pergunta": "Identify the true meaning of the false cognate 'Eventually' in: 'After weeks of intense search, they eventually found the missing aircraft.'",
+        "alternativas": [
+            "A) Casualmente / Por acaso",
+            "B) Finalmente / Por fim",
+            "C) Raramente",
+            "D) Imediatamente",
+            "E) Supostamente"
+        ],
+        "correta": "B",
+        "explicacao": "'Eventually' is a false friend: it does NOT mean 'eventualmente' (occasionally); it means 'finalmente' / 'no fim das contas'."
+    }
+]
+
+
+
+
